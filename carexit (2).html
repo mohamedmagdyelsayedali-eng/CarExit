@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Exit | الفحص بتكلفة منصفة</title>
+<style>
+:root{--navy:#0A1F44;--blue:#1E90FF;--bg:#F3F6FB;--card:#fff;--ink:#14213D;--mute:#5B6784;--line:#E3E9F3;--ok:#16915F;--warn:#B7791F;--bad:#C53030;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#07142E;--card:#0E2147;--ink:#EAF1FF;--mute:#9FB1D6;--line:#1C3566;--ok:#4ADE9B;--warn:#F6C453;--bad:#FF8A8A;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
+header{background:var(--navy);color:#fff;padding:14px 0}header .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:21px}.logo b{color:var(--blue)}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+h2{font-size:17px;margin:0 0 8px}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 0}
+input,select,textarea{width:100%;margin-top:3px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+button.p,button.s{border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px;margin-inline-end:6px}
+button.p{background:var(--blue);color:#fff}button.s{background:var(--navy);color:#fff}button.g{background:var(--ok);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+button.r{background:var(--bad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chip{background:#1E90FF22;color:var(--blue);border-radius:10px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.mu{color:var(--mute);font-size:13.5px}.err{color:var(--bad)}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row span:first-child{color:var(--mute)}
+.big{font-size:22px;font-weight:800;color:var(--blue)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cards div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.cards small{display:block;color:var(--mute);font-size:12px}.cards b{font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--mute);font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600}
+.box{background:var(--bg);border-radius:12px;padding:10px;margin-top:8px}
+.note{font-size:12.5px;color:var(--mute);margin-top:8px}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px 0}.strip img{height:190px;max-width:88%;border-radius:12px;flex:none;scroll-snap-align:start;object-fit:cover}
+.pv{display:flex;flex-wrap:wrap;gap:8px}.th{position:relative}.th img{width:84px;height:84px;object-fit:cover;border-radius:10px}.th button{position:absolute;top:-6px;inset-inline-end:-6px;border:0;border-radius:50%;width:22px;height:22px;background:var(--bad);color:#fff;cursor:pointer}
+.qrow{display:grid;gap:4px;border-bottom:1px solid var(--line);padding:8px 0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#toast{z-index:100}
+#drawer{position:fixed;inset:0;z-index:60}
+#drawer[hidden]{display:none}
+.dov{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.dpn{position:absolute;top:0;bottom:0;right:0;width:min(88vw,360px);background:#fff;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 24px;box-shadow:-4px 0 20px rgba(0,0,0,.2)}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.msec{border-top:1px solid #e3e9f3;padding:8px 0}
+.msec summary{font-weight:700;cursor:pointer;padding:6px 0}
+.mbody{font-size:14px;line-height:1.7}
+.mbody ul{padding-inline-start:18px;margin:4px 0}
+.menubtn{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 6px;margin:0}
+#toast{position:fixed;bottom:16px;inset-inline:16px;max-width:480px;margin:auto;background:var(--navy);color:#fff;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}#toast.bad{background:var(--bad)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;margin:0;color:var(--ink);cursor:pointer}
+.pill input{width:auto;margin:0;padding:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kind{display:block;width:100%;text-align:start;margin:8px 0;padding:14px}
+.kind small{display:block;font-weight:400;opacity:.85;margin-top:3px}
+.msgs{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.msg{max-width:88%;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid var(--line);align-self:flex-end}
+.msg.mine{background:#e6f0ff;align-self:flex-start}
+.msg small{display:block;font-size:11px}
+.pww{position:relative}
+.pww input{padding-inline-end:44px}
+.eye{position:absolute;inset-inline-end:4px;bottom:2px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;margin:0;color:var(--mute);cursor:pointer}
+.eye svg{width:22px;height:22px}
+.car{position:relative;direction:rtl;display:flex;align-items:center;gap:12px;padding:4px 2px 10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car::-webkit-scrollbar{display:none}
+.car img{width:min(80vw,330px);height:auto;flex:none;border-radius:18px;scroll-snap-align:center;display:block;box-shadow:0 6px 18px rgba(8,30,90,.18)}
+.dots{display:flex;justify-content:center;gap:6px;margin:0 0 10px}
+.dots i{width:7px;height:7px;border-radius:7px;background:#c3d2ea;transition:all .25s}
+.dots i.on{width:18px;background:#1e90ff}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="toast" role="status"></div><div id="drawer" hidden><div class="dov" data-a="closemenu"></div><aside class="dpn"></aside></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ====== 1) حط بيانات مشروعك هنا (Supabase > Project Settings > API). استخدم anon key فقط، مش service_role ======
+let SB_URL = 'https://ehfmscmrbhlrnlqdwbch.supabase.co';
+let SB_KEY = 'sb_publishable_BDxEE8Hf6EV9lv5GY10qWg_-u0pUKwp';
+// لو سيبتهم كده، الصفحة هتطلب منك تلصقهم فيها (بيتحفظوا على جهازك بس)
+try { const c = JSON.parse(localStorage.getItem('carexit_cfg') || 'null'); if (SB_URL.includes('PASTE') && c && c.u && c.k) { SB_URL = c.u; SB_KEY = c.k; } } catch (e) {}
+// ====================================================================================================
+
+const $ = s => document.querySelector(s), byId = i => document.getElementById(i);
+const E = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EGP = v => Number(v).toLocaleString('ar-EG') + ' جنيه';
+const M = v => (Number(v) / 100).toLocaleString('ar-EG', {maximumFractionDigits: 2}) + ' جنيه';
+const one = x => Array.isArray(x) ? x[0] : x;
+const ST = {awaiting_contributions:'في انتظار المساهمات',funds_received:'تم استلام المساهمات (محاكاة)',inspection_scheduled:'الفحص متحدد',inspection_completed:'تم الفحص',report_submitted:'تم رفع التقرير',under_review:'تحت المراجعة',settlement_pending:'التسوية معلقة',refund_pending:'الاسترداد معلق',settled:'تمت التسوية',disputed:'نزاع',cancelled:'ملغي'};
+const Q = [
+  ['accident_history','هل السيارة اتعرضت لحادث؟','y'],['repainted_parts','فيه أجزاء مدهونة؟','y'],['structural_repairs','فيه إصلاحات في الشاسيه أو الهيكل؟','y'],
+  ['flood_damage','اتعرضت لمياه أو غرق؟','y'],['engine','فيه مشاكل في المحرك؟','y'],['transmission','فيه مشاكل في ناقل الحركة؟','y'],
+  ['mechanical_issues','فيه مشاكل ميكانيكية تانية معروفة؟','y'],['warning_lights','فيه لمبات تحذير شغالة؟','y'],['ac_electrical','فيه مشاكل في التكييف أو الكهرباء؟','y'],
+  ['modifications','فيه تعديلات على السيارة؟','y'],['other_defects','فيه عيوب تانية؟','y'],
+  ['license_valid','الرخصة سارية؟','n'],['fines','فيه مخالفات أو متأخرات؟','n'],['imported','السيارة مستوردة أو جمارك؟','n'],
+  ['odometer','عداد الكيلومترات (رقم)','t'],['owners','عدد الملاك قبلك','t'],['service_history','الصيانة (وكالة؟ آخر صيانة إمتى؟)','t'],['sale_reason','سبب البيع','t']];
+const CATS = Object.fromEntries(Q.map(q => [q[0], q[1]]));
+let PH = [];
+async function shrink(file) {
+  const b = await createImageBitmap(file), s = Math.min(1, 1280 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+  c.width = Math.round(b.width * s); c.height = Math.round(b.height * s); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
+}
+function drawPv() { const el = byId('pv'); if (el) el.innerHTML = PH.map((p, i) => `<div class="th"><img src="${p.u}" alt=""><button data-a="rmph" data-id="${i}" aria-label="حذف">×</button></div>`).join(''); }
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'ph') return;
+  for (const f of [...e.target.files].slice(0, 8 - PH.length)) { try { const b = await shrink(f); PH.push({b, u: URL.createObjectURL(b)}); } catch (x) { toast('صورة مش مدعومة', 1); } }
+  e.target.value = ''; drawPv();
+});
+const SLIDES = [["شوف العربية بكل سهولة", "slide1.webp?v=1"], ["اختر موعد الفحص المناسب لك", "slide2.webp?v=1"], ["فحص احترافي بأحدث الأجهزة", "slide3.webp?v=1"], ["فلوسك ترجع لو فيه عيب", "slide4.webp?v=1"], ["أرسل المعاين معك أينما كنت", "slide5.webp?v=1"], ["محتاج ميكانيكي؟ خليه معاك", "slide6.webp?v=1"]];
+const slider = () => `<div class="car" id="car" aria-label="عروض Car Exit">${SLIDES.map(([alt, src]) => `<img src="${src}" alt="${E(alt)}" draggable="false">`).join('')}</div><div class="dots" id="cdots">${SLIDES.map(() => '<i></i>').join('')}</div>`;
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a19.8 19.8 0 0 1-3.17 4.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>';
+function wireEye() {
+  const b = byId('eye'), i = byId('pw');
+  if (!b || !i) return;
+  b.innerHTML = EYE;
+  b.onclick = () => {
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    b.innerHTML = show ? EYE_OFF : EYE;
+    b.setAttribute('aria-label', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+  };
+}
+const SLOTS = {'13-15': 'من 1 لـ 3 الظهر', '15-17': 'من 3 لـ 5 العصر', '17-19': 'من 5 لـ 7 المساء', '19-21': 'من 7 لـ 9 المساء'};
+const DAYN = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const ymd = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+const slotDate = (ds, sl) => { const [y, m, d] = ds.split('-').map(Number); return new Date(y, m - 1, d, +sl.split('-')[0], 0); };
+const hasAvail = d => d && d.inspection_slots?.length && d.inspection_days?.length;
+function availSelects(d, pfx, id) {
+  if (!hasAvail(d)) return '';
+  const ok = new Set(d.inspection_days), now = new Date(), ds = [];
+  for (let i = 1; i <= 14; i++) { const x = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); if (ok.has(x.getDay())) ds.push(x); }
+  if (!ds.length) return '<div class="note">مفيش أيام متاحة للمعاينة في الأسبوعين الجايين.</div>';
+  const loc = [d.inspection_governorate, d.inspection_area].filter(Boolean).join(' · ');
+  return `<label>تاريخ المعاينة المتاح<select id="${pfx}d-${id}" data-loc="${E(loc)}"><option value="">اختر</option>${ds.map(x => `<option value="${ymd(x)}">${x.toLocaleDateString('ar-EG', {weekday: 'long', day: 'numeric', month: 'long'})}</option>`).join('')}</select></label>
+    <label>اختار الوقت المناسب ليك<select id="${pfx}s-${id}"><option value="">اختر</option>${d.inspection_slots.map(k => `<option value="${k}">${SLOTS[k] || k}</option>`).join('')}</select></label>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id?.startsWith('mm-')) { const k = t.id.slice(3), bx = byId('ma-' + k), l = byId('agl-' + k); if (bx) bx.style.display = t.value === 'self' ? 'none' : 'block'; const as = byId('as-' + k); if (as) as.innerHTML = t.value === 'with' ? ASSURE_WITH : ASSURE_INSTEAD; if (l) l.innerHTML = ''; }
+  if (t.id?.startsWith('md-') || t.id?.startsWith('ms-')) { const l = byId('agl-' + t.id.slice(3)); if (l) l.innerHTML = ''; }
+  const tg = (i, on) => { const e = byId(i); if (e) e.style.display = on ? 'block' : 'none'; };
+  if (t.name?.startsWith('od-')) { const k = t.name.slice(3); tg('odn-' + k, t.value === 'not_done'); tg('odd-' + k, t.value === 'done'); }
+  if (t.name === 'mrw') tg('mrdw', t.value === 'later');
+  if (t.closest?.('#mrform') && !t.name?.startsWith('mrmech')) { const l = byId('mrlist'); if (l) l.innerHTML = ''; }
+  if (t.name?.startsWith('mv-')) tg('mvd-' + t.name.slice(3), t.value === 'done');
+  if (t.name?.startsWith('dp-')) { const k = t.name.slice(3); tg('dpa-' + k, t.value === 'in_app'); tg('dpo-' + k, t.value === 'outside'); tg('dpn-' + k, t.value === 'none'); }
+  if (t.name?.startsWith('oc-')) tg('ocd-' + t.name.slice(3), t.value === 'different');
+  if (t.id === 'av-all') document.querySelectorAll('.av-day').forEach(x => x.checked = t.checked);
+  if (t.id === 'as-all') document.querySelectorAll('.av-slot').forEach(x => x.checked = t.checked);
+  if (t.classList?.contains('av-day')) { const a = byId('av-all'); if (a) a.checked = [...document.querySelectorAll('.av-day')].every(x => x.checked); }
+  if (t.classList?.contains('av-slot')) { const a = byId('as-all'); if (a) a.checked = [...document.querySelectorAll('.av-slot')].every(x => x.checked); }
+});
+const GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','الغربية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+function centerOpts(C, gov) {
+  const mk = c => `<option value="${c.id}">${E(c.name)}${c.is_platform_approved ? ' ✓ معتمد' : ''}</option>`;
+  if (!gov || !C.some(c => c.governorate)) return C.map(mk).join('');
+  const near = C.filter(c => c.governorate === gov), far = C.filter(c => c.governorate !== gov);
+  return (near.length ? `<optgroup label="الأقرب لعنوان المعاينة (${E(gov)})">${near.map(mk).join('')}</optgroup>` : '')
+    + (far.length ? `<optgroup label="${near.length ? 'محافظات تانية' : 'مفيش مركز في ' + E(gov) + ' حاليًا، اختار أقرب مركز'}">${far.map(mk).join('')}</optgroup>` : '');
+}
+let SLT = 0, SLU = 0;
+function startSlider() {
+  clearInterval(SLT);
+  const el = byId('car');
+  if (!el) return;
+  const cur = () => {
+    const er = el.getBoundingClientRect(), mid = er.left + er.width / 2; let c = 0, best = 1e9;
+    [...el.children].forEach((x, i) => { const r = x.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < best) { best = d; c = i; } });
+    return c;
+  };
+  const dots = () => { const c = cur(); byId('cdots')?.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === c)); };
+  let raf = 0; el.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(dots); }, {passive: true});
+  dots();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  el.addEventListener('touchstart', () => SLU = Date.now(), {passive: true});
+  el.addEventListener('pointerdown', () => SLU = Date.now());
+  SLT = setInterval(() => {
+    if (!el.isConnected) return clearInterval(SLT);
+    if (Date.now() - SLU < 5000) return;
+    const er = el.getBoundingClientRect(), mid = er.left + er.width / 2, k = [...el.children], c = cur();
+    const nr = k[(c + 1) % k.length].getBoundingClientRect();
+    el.scrollBy({left: nr.left + nr.width / 2 - mid, behavior: 'smooth'});
+  }, 2500);
+}
+const photoUrl = p => sb.storage.from('listing-photos').getPublicUrl(p).data.publicUrl;
+function media(l, by) {
+  const d = l.details || {}, ph = by[l.id] || [];
+  const info = [l.price_egp ? Number(l.price_egp).toLocaleString('ar-EG') + ' جنيه' : '', d.make, d.year, d.fuel, d.gearbox, d.color].filter(Boolean).map(E).join(' · ');
+  return (ph.length ? `<div class="strip">${ph.map(p => `<img loading="lazy" src="${E(photoUrl(p))}" alt="صورة السيارة">`).join('')}</div>` : '') + (info ? `<div class="mu">${info}</div>` : '');
+}
+const OUT = {no_material_discrepancy:'مطابقة للإفصاحات',material_discrepancy_confirmed:'مخالفة جوهرية مؤكدة',inconclusive:'غير حاسم',disputed:'نزاع',cancelled_before_inspection:'إلغاء قبل الفحص',cancelled_after_inspection:'إلغاء بعد الفحص'};
+const RES = {buyer:'المشتري',seller:'البائع',split:'تقسيم',none:'لا أحد'};
+let sb, me = null, admin = false, tab = 'market', KIND = null, PH_OK = true;
+
+const toast = (m, bad) => { const t = $('#toast'); t.textContent = m; t.className = bad ? 'bad show' : 'show'; clearTimeout(toast.t); toast.t = setTimeout(() => t.className = '', bad ? 9000 : 3800); };
+async function rpc(fn, args) { const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data; }
+const run = async (f, ok) => { try { await f(); if (ok) toast(typeof ok === 'function' ? ok() : ok); await render(); } catch (e) { toast(e.message || String(e), 1); } };
+
+async function boot() {
+  if (SB_URL.includes('PASTE')) return render();
+  sb = supabase.createClient(SB_URL, SB_KEY);
+  const {data} = await sb.auth.getSession(); await setUser(data.session?.user);
+  sb.auth.onAuthStateChange((_, s) => { if ((s?.user?.id || null) !== (me?.id || null)) setUser(s?.user); });
+}
+async function setUser(u) {
+  me = u || null; admin = false; KIND = null;
+  if (me) {
+    const {data} = await sb.from('profiles').select('role').eq('id', me.id).maybeSingle(); admin = data?.role === 'admin';
+    if (!admin) {
+      const k = await sb.from('user_prefs').select('kind').eq('user_id', me.id).maybeSingle();
+      KIND = k.error ? 'any' : (k.data?.kind || null);
+      const c = await sb.from('user_contacts').select('phone').eq('user_id', me.id).maybeSingle();
+      PH_OK = c.error ? true : !!c.data?.phone;
+      if (KIND === 'agent') tab = 'agent'; else if (KIND === 'mechanic') tab = 'mech'; else if (KIND === 'owner') tab = 'fix'; else if (['agent', 'mech'].includes(tab)) tab = 'market';
+    }
+  }
+  render();
+}
+
+async function render() {
+  const A = $('#app');
+  if (SB_URL.includes('PASTE')) { A.innerHTML = `<div class="wrap"><section><h2>ربط Supabase</h2><p class="note">من Supabase افتح المشروع ← Project Settings ← API. انسخ <b>Project URL</b> و<b>المفتاح العام</b> (anon أو publishable). متحطش المفتاح السري (service_role أو secret).</p>
+    <label>Project URL<input id="cu" dir="ltr" inputmode="url" placeholder="https://xxxx.supabase.co"></label>
+    <label>المفتاح العام (anon / publishable)<input id="ck" dir="ltr" autocapitalize="off" autocomplete="off"></label>
+    <button class="p" data-a="savecfg">حفظ وبدء</button><p class="note">بيتحفظ على جهازك بس.</p></section></div>`; return; }
+  if (!me) { A.innerHTML = `<header><div class="wrap"><div class="logo">Car <b>Exit</b></div></div></header><div class="wrap">${slider()}<section><h2>دخول / حساب جديد</h2>
+    <label>الإيميل<input id="em" type="email" autocomplete="email"></label><label>كلمة السر (6 أحرف على الأقل)<div class="pww"><input id="pw" type="password" autocomplete="current-password"><button type="button" class="eye" id="eye" aria-label="إظهار كلمة السر"></button></div></label>
+    <button class="p" data-a="login">دخول</button><button class="s" data-a="signup">حساب جديد</button></section>
+    <p class="note"><a href="#" data-a="resetcfg" style="color:var(--blue)">تغيير إعدادات Supabase</a></p>
+    <p class="note">متخليش تكلفة الفحص تمنعك من قرار الشراء الصح. وضع تجريبي: مفيش فلوس حقيقية بتتحرك.</p></div>`; startSlider(); wireEye(); return; }
+  if (!admin && !PH_OK) { A.innerHTML = `<header><div class="wrap"><div class="logo">Car <b>Exit</b></div><button class="s" data-a="logout" style="margin:0">خروج</button></div></header>
+    <div class="wrap"><section><h2>رقم موبايلك</h2><p class="note">رقمك محفوظ عند إدارة Car Exit بس، ومش بيظهر لأي مستخدم تاني. التواصل بين الأطراف بيتم جوه التطبيق.</p>
+    <label>رقم الموبايل<input id="ph" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+    <button class="p" data-a="savephone">حفظ والمتابعة</button></section>${NOTICE}</div>`; return; }
+  if (!admin && !KIND) { A.innerHTML = `<header><div class="wrap"><div class="logo">Car <b>Exit</b></div><button class="s" data-a="logout" style="margin:0">خروج</button></div></header>
+    <div class="wrap"><section><h2>أهلًا بيك في Car Exit</h2><p class="note">اختار نوع حسابك عشان نوجّهك للمكان المناسب. الاختيار ده بيتحدد مرة واحدة ومش بيتغيّر بعد كده، فاختار صح.</p>
+    <button class="p kind" data-a="kind" data-id="seller">🚗 بائع<small>عندي سيارة وعايز أنشر إعلان</small></button>
+    <button class="p kind" data-a="kind" data-id="buyer">🔎 مشتري<small>عايز أشتري سيارة وأفحصها قبل الشراء</small></button>
+    <button class="p kind" data-a="kind" data-id="agent">🛠️ معاين<small>عندي خبرة في سوق السيارات وعايز أعاين للمشترين بأجر</small></button>
+    <button class="p kind" data-a="kind" data-id="mechanic">🔧 ميكانيكي<small>عندي خبرة في أعطال السيارات وعايز أخدم عملاء</small></button>
+    <button class="p kind" data-a="kind" data-id="owner">🆘 محتاج ميكانيكي<small>عربيتي فيها عطل أو عايز حد موثوق يطمّني</small></button></section></div>`; return; }
+  const tabs = KIND === 'agent' ? [['agent', 'حسابي كمعاين']] : KIND === 'mechanic' ? [['mech', 'حسابي كميكانيكي']] : KIND === 'owner' ? [['fix', '🔧 اطلب ميكانيكي']] : (admin ? [['market','السوق'],['new','إعلان جديد'],['mine','طلباتي'],['admin','الأدمن']] : [['market','السوق'],['new','إعلان جديد'],['mine','طلباتي'],['fix','🔧 ميكانيكي']]);
+  A.innerHTML = `<header><div class="wrap"><div style="display:flex;align-items:center;gap:8px"><button class="menubtn" data-a="menu" aria-label="القايمة">☰</button><div class="logo">Car <b>Exit</b></div></div></div></header>
+    <div class="wrap"><nav>${tabs.map(([k, v]) => `<button data-a="tab" data-id="${k}" aria-pressed="${k === tab}">${v}</button>`).join('')}</nav>
+    <div id="v">جاري التحميل...</div><p class="note">Car Exit منصة وسيطة. مركز الفحص جهة مستقلة والمنصة لا تفحص ولا تضمن حالة السيارة. كل المساهمات والرسوم والاستردادات تخضع لسياسة الفحص اللي وافق عليها الطرفين. وضع تجريبي: مفيش فلوس حقيقية.</p></div>`;
+  try {
+    const slow = new Promise((_, rj) => setTimeout(() => rj(new Error('الاتصال بـ Supabase بطيء أو متوقف. تأكد من النت وإن المشروع شغال، وبعدها حدّث الصفحة.')), 15000));
+    const html = await Promise.race([({market: marketV, new: newV, mine: () => reqV(false), admin: () => reqV(true), agent: agentV, mech: mechV, fix: fixV})[tab](), slow]);
+    $('#v').innerHTML = (admin ? '' : KIND === 'agent' ? NOTICE_AGENT : KIND === 'mechanic' ? NOTICE_MECH : NOTICE) + (tab === 'market' ? slider() : '') + html;
+    if (tab === 'new') drawPv();
+    if (tab === 'market') startSlider(); else clearInterval(SLT);
+  }
+  catch (e) { $('#v').innerHTML = `<p class="err">${E(e.message)}</p>`; }
+}
+
+const addrLine = l => { const d = l.details || {}; if (!d.inspection_governorate) return '';
+  const days = d.inspection_days?.length === 7 ? 'كل يوم' : (d.inspection_days || []).map(i => DAYN[i]).join('، '), sl = (d.inspection_slots || []).map(k => SLOTS[k] || k).join(' / ');
+  return `<div class="note" style="margin:4px 0">📍 المعاينة: ${E(d.inspection_governorate)}${d.inspection_area ? ' · ' + E(d.inspection_area) : ''}</div>${hasAvail(d) ? `<div class="note" style="margin:4px 0">🕒 متاح: ${E(days)} · ${E(sl)}</div>` : ''}`; };
+
+async function marketV() {
+  const {data: L0, error: e1} = await sb.from('listings').select('id,title,price_egp,details').neq('seller_id', me.id).eq('status', 'active').order('created_at', {ascending: false});
+  if (e1) throw new Error('الإعلانات: ' + e1.message);
+  const {data: SD} = await sb.rpc('sold_listings'), soldS = new Set(SD || []), L = (L0 || []).filter(l => !soldS.has(l.id));
+  let {data: C, error: e2} = await sb.from('inspection_centers').select('id,name,is_platform_approved,governorate');
+  if (e2) ({data: C, error: e2} = await sb.from('inspection_centers').select('id,name,is_platform_approved'));
+  if (e2) throw new Error('المراكز: ' + e2.message);
+  if (!L?.length) return '<section>مفيش إعلانات من بائعين تانيين. سجّل بحساب تاني وانشر إعلان للتجربة.</section>';
+  if (!C?.length) return '<section>مفيش مراكز فحص مضافة. الأدمن يضيفها من Supabase (seed_test_data.sql).</section>';
+  const {data: LK} = await sb.rpc('locked_listings'), locked = new Set(LK || []);
+  const {data: S} = await sb.from('disclosure_snapshots').select('listing_id,version,disclosure_items(category,statement)').in('listing_id', L.map(l => l.id)).order('version', {ascending: false});
+  const latest = {}; (S || []).forEach(s => { if (!latest[s.listing_id]) latest[s.listing_id] = s; });
+  const {data: P} = await sb.from('listing_photos').select('listing_id,path,position').in('listing_id', L.map(l => l.id)).order('position');
+  const by = {}; (P || []).forEach(p => (by[p.listing_id] = by[p.listing_id] || []).push(p.path));
+  return [...L].sort((a, b) => locked.has(a.id) - locked.has(b.id)).map(l => locked.has(l.id) ? `<section><h2>${E(l.title)}</h2>${media(l, by)}
+    ${addrLine(l)}<div class="box">🔒 <b>محجوز:</b> عليه طلب فحص شغال دلوقتي. هيرجع يتفتح لو الطلب اتلغى أو التسوية خلصت.</div></section>` : `<section><h2>${E(l.title)}</h2>${media(l, by)}${addrLine(l)}<p class="note" style="margin:4px 0">الصور للعرض فقط ومش دليل على حالة السيارة. الفحص هو المرجع.</p>
+    <details><summary>إفصاحات البائع</summary><div class="box">${(latest[l.id]?.disclosure_items || []).map(i => `<div><b>${E(CATS[i.category] || i.category)}:</b> ${E(i.statement)}</div>`).join('') || 'لا يوجد'}</div></details>
+    <label>مركز الفحص<select id="c-${l.id}">${centerOpts(C, l.details?.inspection_governorate)}</select></label>
+    ${availSelects(l.details, 'm', l.id)}${modeBox(l)}
+    <button class="p" data-a="quote" data-id="${l.id}">اعرف التكلفة</button><div id="q-${l.id}"></div></section>`).join('');
+}
+
+function newV() {
+  const qf = a => a.map(([k, l, t]) => t === 't' ? `<label>${l}<input id="a-${k}"></label>` :
+    `<div class="qrow"><b style="font-size:14px">${l}</b><select id="a-${k}"><option value="">اختر</option><option>لا</option><option>نعم</option><option>غير متأكد</option></select><input id="x-${k}" placeholder="تفاصيل (اختياري)"></div>`).join('');
+  return `<section><h2>الصور</h2><div id="pv" class="pv"></div><label>اختار لحد 8 صور (بتتصغّر تلقائيًا)<input id="ph" type="file" accept="image/*" multiple></label>
+    <p class="note">الصور للعرض فقط ومش دليل على حالة السيارة. الفحص هو المرجع.</p></section>
+  <section><h2>بيانات السيارة</h2><label>عنوان الإعلان (اختياري، هيتكوّن من الماركة والسنة)<input id="nt"></label>
+    <div class="g2"><label>الماركة والموديل<input id="d-make" placeholder="هيونداي النترا"></label><label>سنة الصنع<input id="d-year" type="number" inputmode="numeric"></label>
+    <label>اللون<input id="d-color"></label><label>السعر المطلوب (جنيه)<input id="d-price" type="number" inputmode="numeric"></label>
+    <label>الوقود<select id="d-fuel"><option value="">-</option><option>بنزين</option><option>ديزل</option><option>غاز</option><option>كهرباء</option><option>هايبرد</option></select></label>
+    <label>ناقل الحركة<select id="d-gear"><option value="">-</option><option>أوتوماتيك</option><option>مانوال</option></select></label></div>
+    <label>رقم الشاسيه (عشان يتطابق مع تقرير الفحص)<input id="d-chassis" dir="ltr"></label></section>
+  <section><h2>عنوان المعاينة المتاح</h2><p class="note">ده المكان اللي السيارة هتتفحص فيه. بنختار منه أقرب مركز فحص للمشتري. العنوان التفصيلي بتتفق عليه مع المشتري بعد الموافقة ومش بيظهر للعامة.</p>
+    <div class="g2"><label>المحافظة<select id="d-gov"><option value="">اختر</option>${GOVS.map(g => `<option>${g}</option>`).join('')}</select></label>
+    <label>المنطقة / المدينة<input id="d-area" placeholder="مثال: مدينة نصر"></label></div>
+    <b style="font-size:14px">الأيام المتاحة للمعاينة</b>
+    <div class="pills"><label class="pill"><input type="checkbox" id="av-all"> كل يوم</label>${[6, 0, 1, 2, 3, 4, 5].map(i => `<label class="pill"><input type="checkbox" class="av-day" value="${i}"> ${DAYN[i]}</label>`).join('')}</div>
+    <b style="font-size:14px">الأوقات المتاحة</b>
+    <div class="pills"><label class="pill"><input type="checkbox" id="as-all"> كل الأوقات</label>${Object.entries(SLOTS).map(([k, t]) => `<label class="pill"><input type="checkbox" class="av-slot" value="${k}"> ${t}</label>`).join('')}</div>
+    <p class="note">آخر ميعاد معاينة بينتهي الساعة 9 مساءً. المشتري بيختار يوم ووقت من اللي حددته هنا.</p></section>
+  <section><h2>حالة السيارة (لازم تجاوب)</h2><p class="note">لو مش متأكد اختار "غير متأكد". الإجابة بتتحفظ نسخة ثابتة والفحص بيتقارن بيها.</p>${qf(Q.filter(q => q[2] === 'y'))}</section>
+  <section><h2>الأوراق والمعلومات</h2>${qf(Q.filter(q => q[2] !== 'y'))}<button class="p" data-a="newl">نشر الإعلان</button></section>`;
+}
+
+async function reqV(ad) {
+  let q = sb.from('inspection_requests').select('*,center:inspection_centers(name),settlements(*),inspection_reports(*,report_findings(*))').order('created_at', {ascending: false});
+  if (!ad) q = q.or(`buyer_id.eq.${me.id},seller_id.eq.${me.id}`);
+  const {data: R, error} = await q; if (error) throw error;
+  const {data: Ls} = await sb.from('listings').select('id,title,details').in('id', (R || []).map(r => r.listing_id));
+  const L = Object.fromEntries((Ls || []).map(l => [l.id, l.title])), LD = Object.fromEntries((Ls || []).map(l => [l.id, l.details || {}]));
+  const ids = (R || []).map(r => r.id);
+  const {data: SCs} = ids.length ? await sb.from('inspection_schedules').select('*').in('request_id', ids) : {data: []};
+  const SC = Object.fromEntries((SCs || []).map(x => [x.request_id, x]));
+  const {data: AJs} = ids.length ? await sb.from('agent_jobs').select('*').in('request_id', ids) : {data: []};
+  const AJ = Object.fromEntries((AJs || []).map(x => [x.request_id, x]));
+  const {data: OCs} = ids.length ? await sb.from('meeting_outcomes').select('*').in('request_id', ids) : {data: []};
+  const OC = Object.fromEntries((OCs || []).map(x => [x.request_id, x]));
+  const {data: QAs} = ids.length ? await sb.from('request_qa').select('*').in('request_id', ids).order('id') : {data: []};
+  const QA = {}; (QAs || []).forEach(x => (QA[x.request_id] = QA[x.request_id] || []).push(x));
+  const {data: DLs} = ids.length ? await sb.from('deals').select('*').in('request_id', ids) : {data: []};
+  const DL = Object.fromEntries((DLs || []).map(x => [x.request_id, x]));
+  const {data: RTs} = ids.length ? await sb.from('agent_ratings').select('*').in('request_id', ids) : {data: []};
+  const RT = Object.fromEntries((RTs || []).map(x => [x.request_id, x]));
+  let items = {}, head = '';
+  const snaps = [...new Set((R || []).map(r => r.disclosure_snapshot_id).filter(Boolean))];
+  const {data: It} = snaps.length ? await sb.from('disclosure_items').select('id,category,statement,snapshot_id').in('snapshot_id', snaps) : {data: []};
+  (It || []).forEach(i => (items[i.snapshot_id] = items[i.snapshot_id] || []).push(i));
+  if (ad) {
+    const s = await rpc('finance_summary');
+    const c = [['طلبات الفحص', s.requests], ['إجمالي المحصّل', M(s.collected)], ['رسوم المراكز', M(s.center_fees)], ['إيراد المنصة', M(s.revenue)], ['استردادات معلقة', M(s.pending_refunds)], ['تسويات مكتملة', s.settled], ['متنازع عليها', s.disputed], ['ملغاة', s.cancelled]];
+    head = `<div class="cards">${c.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
+  }
+  let UP = {};
+  if (ad) {
+    try {
+      const U = await rpc('admin_user_phones'); (U || []).forEach(u => UP[u.user_id] = u);
+      const KN = {seller: 'بائع', buyer: 'مشتري', agent: 'معاين', mechanic: 'ميكانيكي', owner: 'محتاج ميكانيكي'}, nop = (U || []).filter(u => !u.phone).length;
+      const {data: DR} = await sb.from('deletion_requests').select('*').order('requested_at', {ascending: false});
+      if (DR?.length) head += `<section style="border-color:#f0b4b4"><b>🗑️ طلبات حذف حساب (${DR.length})</b>${DR.map(x => `<div class="note">${E(UP[x.user_id]?.email || x.user_id)} · ${new Date(x.requested_at).toLocaleDateString('ar-EG')}</div>`).join('')}<div class="mu">امسح الحساب من SQL Editor بعد المراجعة.</div></section>`;
+      const {data: SM} = await sb.from('support_messages').select('*').order('id', {ascending: false}).limit(500);
+      const TH = {}; (SM || []).forEach(m => (TH[m.user_id] = TH[m.user_id] || []).push(m));
+      const sneed = Object.values(TH).filter(L => L[0].sender === 'user').length;
+      if (Object.keys(TH).length) head += `<section${sneed ? ' style="border-color:#f0b4b4"' : ''}><details${sneed ? ' open' : ''}><summary>🛟 رسائل الدعم${sneed ? ' · ⚠️ ' + sneed + ' محتاج رد' : ''}</summary><div class="box">${Object.entries(TH).map(([uid, L]) => `<div class="note"><b>${E(UP[uid]?.email || uid)}</b>${L[0].sender === 'user' ? ' · <b style="color:#c0392b">محتاج رد</b>' : ''}</div>
+        <div class="msgs">${[...L].slice(0, 6).reverse().map(m => `<div class="msg${m.sender === 'admin' ? ' mine' : ''}"><small class="mu">${m.sender === 'admin' ? 'الدعم' : 'المستخدم'}${m.category ? ' · ' + E(m.category) : ''} · ${new Date(m.created_at).toLocaleString('ar-EG', {dateStyle: 'short', timeStyle: 'short'})}</small><div>${E(m.body)}</div></div>`).join('')}</div>
+        <label>ردّك<textarea id="sup-${uid}" rows="2"></textarea></label><button class="p" data-a="suprep" data-id="${uid}">إرسال الرد</button><hr>`).join('')}</div></details></section>`;
+      head += `<section><details><summary>👥 المستخدمين وأرقامهم (${(U || []).length})${nop ? ' · ⚠️ ' + nop + ' بدون رقم' : ''}</summary><div class="box">${(U || []).map(u => `<div class="note">${E(u.email)} · ${KN[u.kind] || '-'} · ${u.phone ? `<a href="tel:${E(u.phone)}">${E(u.phone)}</a>` : '<b style="color:#c0392b">مفيش رقم</b>'}</div>`).join('') || '<div class="note">مفيش مستخدمين.</div>'}</div></details></section>`;
+    } catch (e) {}
+  }
+  if (ad) {
+    const need = Object.values(OC).filter(o => ['dispute', 'escalated', 'not_done'].includes(o.stage)).length;
+    const dneed = Object.values(DL).filter(d => d.status === 'disputed' || (d.status === 'held' && d.appt_at && new Date(d.appt_at) < new Date(Date.now() - 48 * 3600e3))).length;
+    if (dneed) head += `<section style="border-color:#f0b4b4"><b>💰 ${dneed} صفقة محتاجة حسم</b><div class="note">اختلاف بين الطرفين، أو عدّى 48 ساعة على ميعاد التسجيل من غير إجابتين. افتح الطلب وحدد توزيع العربون.</div></section>`;
+    if (need) head += `<section style="border-color:#f0b4b4"><b>⚠️ ${need} طلب محتاج متابعة بعد المعاينة</b><div class="note">اختلاف في الإفصاح، أو معاينة ما تمتش، أو اتصعّد للأدمن. افتح الطلب وشوف إجابات الطرفين.</div></section>`;
+    head += await agentAdminV();
+    head += await mechAdminV();
+  }
+  return head + (R?.length ? R.map(r => card(r, L, ad, items, SC, LD, AJ, OC, UP, RT, DL, QA)).join('') : '<section>مفيش طلبات لسه.</section>');
+}
+
+const availTxt = (days, slots) => (days?.length === 7 ? 'كل يوم' : (days || []).map(i => DAYN[i]).join('، ')) + ' · ' + (slots || []).map(k => SLOTS[k] || k).join(' / ');
+const renderAgents = (A, name) => A?.length ? A.map(a => `<label class="pill"><input type="radio" name="${name}" value="${a.agent_id}"> <span><b>${E(a.full_name)}</b> ${a.rating_count ? '⭐ ' + Number(a.rating_avg).toFixed(1) + ' (' + a.rating_count + ')' : '· جديد'}${a.experience_years != null ? ' · خبرة ' + a.experience_years + ' سنة' : ''}${a.market_relation ? ' · ' + E(a.market_relation) : ''}<br><small class="mu">✔ معتمد من Car Exit${a.jobs_done ? ' · ' + a.jobs_done + ' معاينة منفّذة' : ''}</small></span></label>`).join('') : '<div class="note">مفيش معاينين متاحين في الميعاد ده. جرّب يوم أو وقت تاني.</div>';
+const modeBox = l => (hasAvail(l.details) && l.details.inspection_governorate) ? `<div class="note">🛠️ تقدر تستعين بمعاين معتمد بتقييمات المشترين.</div><label>طريقة المعاينة<select id="mm-${l.id}"><option value="self">أعاين بنفسي</option><option value="instead">معاين من التطبيق يروح بدالي (+1000 جنيه)</option><option value="with">معاين من التطبيق يكون معايا (+1000 جنيه)</option></select></label>
+  <div id="ma-${l.id}" style="display:none"><div class="note" id="as-${l.id}"></div><div class="note">رسوم المعاين 1000 جنيه بخلاف تمن المركز، منها 300 للمنصة و700 للمعاين. بتتحصّل قبل المعاينة وبتتحوّل للمعاين بعد رفع التقرير.</div>
+  <button type="button" class="s" data-a="agents" data-id="${l.id}">اعرض المعاينين المتاحين</button><div id="agl-${l.id}" class="pills" style="flex-direction:column"></div></div>` : '';
+
+async function agentV() {
+  const {data: a} = await sb.from('agent_applications').select('*').eq('user_id', me.id).maybeSingle();
+  const st = {pending: 'قيد مراجعة الإدارة', approved: 'معتمد ✔', rejected: 'مرفوض'};
+  let h = `<section><h2>دورك كمعاين</h2><ul class="note" style="padding-inline-start:18px;margin:6px 0">
+    <li>لو <b>المشتري حاضر معاك</b>: بتتواصل مع المشتري بس، ومفيش بينك وبين البائع أي تواصل. بتقابل المشتري الأول في مكان المعاينة.</li>
+    <li>لو <b>المشتري مش هيحضر</b> وأنت رايح بدله: بتتواصل مع البائع جوه التطبيق عشان تنسقوا المكان والميعاد، وبتبلّغ المشتري بالنتيجة.</li>
+    <li>بتستلم تقرير المعاينة من المركز المعتمد، ويتم رفعه على المنصة.</li>
+    <li>بعد رفع التقرير بتتحوّل لك مستحقاتك: <b>700 جنيه</b> عن كل معاينة (من 1000، والمنصة بتاخد 300).</li>
+    <li>بتحدد أيام وفترات شغلك، والطلب بيوصلك وانت بتوافق عليه أو ترفضه لو المواعيد مش مناسبة.</li></ul></section>`;
+  if (a?.suspended) h = `<section style="border-color:#e8a0a0;background:#fff0f0"><h2>⛔ تم إيقاف حسابك</h2><div class="note"><b>السبب:</b> ${E(SUSP[a.suspension_reason] || a.suspension_reason || '-')}${a.suspension_note ? '<br>' + E(a.suspension_note) : ''}</div>
+    <div class="note">مش هتوصلك طلبات جديدة، وأي طلب كان معاك اتحوّل لمعاين تاني. لو شايف إن ده حصل بالغلط، تواصل مع إدارة Car Exit.</div></section>` + h;
+  if (a) h += `<section><h2>حالة طلبك: ${st[a.status] || a.status}</h2><div class="note">${E(a.full_name)} · ${E(a.governorate)}${a.work_days?.length ? '<br>🕒 ' + E(availTxt(a.work_days, a.work_slots)) : ''}</div>
+    ${a.status === 'rejected' && a.admin_note ? `<div class="box">ملاحظة الإدارة: ${E(a.admin_note)}</div>` : ''}</section>`;
+  if (a?.status === 'approved' && !a.suspended) h += await agentRatingV() + await agentJobsV();
+  if (!a || a.status === 'rejected') h += `<section><h2>سجّل كمعاين</h2><p class="note">التسجيل بيتراجع من الإدارة قبل الاعتماد.</p>
+    <label>الاسم بالكامل<input id="ag-name" value="${E(a?.full_name || '')}"></label>
+    <label>محافظة العمل<select id="ag-gov"><option value="">اختر</option>${GOVS.map(g => `<option${a?.governorate === g ? ' selected' : ''}>${g}</option>`).join('')}</select></label>
+    <b style="font-size:14px">أيام الشغل المتاحة</b>
+    <div class="pills"><label class="pill"><input type="checkbox" id="av-all"> كل يوم</label>${[6, 0, 1, 2, 3, 4, 5].map(i => `<label class="pill"><input type="checkbox" class="av-day" value="${i}"${a?.work_days?.includes(i) ? ' checked' : ''}> ${DAYN[i]}</label>`).join('')}</div>
+    <b style="font-size:14px">فترات الشغل المتاحة</b>
+    <div class="pills"><label class="pill"><input type="checkbox" id="as-all"> كل الأوقات</label>${Object.entries(SLOTS).map(([k, t]) => `<label class="pill"><input type="checkbox" class="av-slot" value="${k}"${a?.work_slots?.includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+    <div class="g2"><label>سنين الخبرة (اختياري)<input id="ag-years" type="number" inputmode="numeric" min="0" value="${E(a?.experience_years ?? '')}"></label>
+    <label>علاقتك بالسوق (اختياري)<select id="ag-rel"><option value="">اختر</option>${['تاجر سيارات', 'ميكانيكي / فني فحص', 'سمسار', 'أخرى'].map(r => `<option${a?.market_relation === r ? ' selected' : ''}>${r}</option>`).join('')}</select></label></div>
+    <button class="p" data-a="applyagent">إرسال للإدارة</button></section>`;
+  return h;
+}
+
+async function agentRatingV() {
+  const {data: RS} = await sb.from('agent_ratings').select('stars,comment,created_at').eq('agent_id', me.id).order('created_at', {ascending: false}).limit(30);
+  if (!RS?.length) return '<section><h2>تقييمك</h2><div class="note">لسه مفيش تقييمات. المشتري بيقيّمك بعد كل معاينة.</div></section>';
+  const avg = RS.reduce((t, x) => t + x.stars, 0) / RS.length;
+  return `<section><h2>تقييمك: ⭐ ${avg.toFixed(1)} (${RS.length})</h2><div class="box">${RS.slice(0, 8).map(x => `<div class="note">${starsTxt(x.stars)}${x.comment ? ' · ' + E(x.comment) : ''}</div>`).join('')}</div></section>`;
+}
+
+async function agentJobsV() {
+  let J; try { J = await rpc('agent_my_jobs'); } catch (e) { return ''; }
+  const sum = k => (J || []).filter(j => j.status === k).reduce((t, j) => t + Number(j.agent_amount_egp), 0);
+  const ST = {pending: 'في انتظار ردك', accepted: 'وافقت ✔', declined: 'رفضت', paid: 'اتحوّل لك ✔', refunded: 'اتلغى'};
+  const MD = {instead: 'تروح بدل المشتري مع صاحب العربية', with: 'تروح مع المشتري وصاحب العربية'};
+  return `<section><h2>طلبات المعاينة</h2><div class="cards"><div><small>اتحوّل لك</small><b>${EGP(sum('paid'))}</b></div><div><small>في الانتظار</small><b>${EGP(sum('accepted'))}</b></div></div>`
+    + (J?.length ? J.map(j => `<div class="box"><b>${E(j.title)}</b> · ${ST[j.status] || j.status}
+    <div class="note">📍 ${E(j.governorate || '')}${j.area ? ' · ' + E(j.area) : ''}<br>🗓️ ${j.proposed_at ? new Date(j.proposed_at).toLocaleDateString('ar-EG', {dateStyle: 'full'}) : '-'}${j.slot ? ' · ' + (SLOTS[j.slot] || j.slot) : ''}<br>${MD[j.mode] || ''} · مستحقاتك ${EGP(j.agent_amount_egp)}</div>
+    ${j.status === 'pending' ? `<button class="p" data-a="agjob" data-v="1" data-id="${j.job_id}">أوافق</button> <button class="r" data-a="agjob" data-v="0" data-id="${j.job_id}">مش مناسب</button>` : ''}
+    ${['accepted', 'paid'].includes(j.status) ? chatBox(j.request_id, 'agent', false, '💬 محادثة مع المشتري') : ''}${j.mode === 'instead' && ['accepted', 'paid'].includes(j.status) ? chatBox(j.request_id, 'agent_seller', false, '💬 محادثة مع البائع') : ''}</div>`).join('') : '<div class="note">مفيش طلبات لسه.</div>') + '</section>';
+}
+
+async function agentAdminV() {
+  let AG; try { AG = await rpc('admin_agent_applications'); } catch (e) { return ''; }
+  if (!AG?.length) return '';
+  const {data: RS} = await sb.from('agent_ratings').select('agent_id,stars,comment,created_at,answers,flag').order('created_at', {ascending: false}).limit(1000);
+  const RA = {}; (RS || []).forEach(x => (RA[x.agent_id] = RA[x.agent_id] || []).push(x));
+  const rtLine = id => {
+    const L = RA[id] || []; if (!L.length) return '<div class="note">⭐ مفيش تقييمات لسه</div>';
+    const avg = L.reduce((t, x) => t + x.stars, 0) / L.length;
+    return `<div class="note">⭐ ${avg.toFixed(1)} (${L.length} تقييم)${L.length >= 3 && avg < 3 ? ' · <b style="color:#c0392b">⚠️ تقييم منخفض، راجع الإيقاف</b>' : ''}</div><details><summary>آخر التقييمات</summary><div class="box">${L.slice(0, 8).map(x => `<div class="note">${starsTxt(x.stars)}${x.flag ? ' · 🚩 <b style="color:#c0392b">' + FL[x.flag] + '</b>' : ''}${x.comment ? ' · ' + E(x.comment) : ''}<div class="mu">${E(ansTxt(x.answers))}</div></div>`).join('')}</div></details>`;
+  };
+  const nm = Object.fromEntries(AG.map(a => [a.user_id, a.full_name])), FLG = (RS || []).filter(x => x.flag);
+  const flagBox = FLG.length ? `<div class="box" style="border-color:#e8a0a0;background:#fff0f0"><b>🚩 بلاغات من المشترين (${FLG.length})</b>${FLG.slice(0, 6).map(x => `<div class="note">${E(nm[x.agent_id] || '-')} · ${FL[x.flag]}${x.comment ? ' · ' + E(x.comment) : ''}</div>`).join('')}<div class="mu">افتح المعاين تحت وراجع إيقاف الحساب لو لزم.</div></div>` : '';
+  const st = {pending: 'قيد المراجعة', approved: 'معتمد', rejected: 'مرفوض'};
+  return `<section><h2>طلبات المعاينين (${AG.filter(a => a.status === 'pending').length} جديد)</h2>${flagBox}` + AG.map(a => `<div class="box"><b>${E(a.full_name)}</b> · ${st[a.status] || a.status}${a.suspended ? ' · <b style="color:#c0392b">⛔ موقوف</b>' : ''}
+    <div class="note">📧 ${E(a.email)} · 📞 ${a.phone ? `<a href="tel:${E(a.phone)}">${E(a.phone)}</a>` : 'مفيش رقم'}<br>📍 ${E(a.governorate)}<br>🕒 ${a.work_days?.length ? E(availTxt(a.work_days, a.work_slots)) : 'غير محدد'}<br>🛠️ ${E(a.market_relation || '-')} · خبرة: ${a.experience_years ?? '-'} سنة</div>
+    ${a.status === 'approved' ? rtLine(a.user_id) : ''}
+    ${a.status === 'pending' ? `<label>ملاحظة<input id="an-${a.user_id}"></label><button class="p" data-a="agrev" data-v="1" data-id="${a.user_id}">اعتماد</button> <button class="r" data-a="agrev" data-v="0" data-id="${a.user_id}">رفض</button>` : ''}
+    ${a.suspended ? `<div class="note">سبب الإيقاف: ${E(SUSP[a.suspension_reason] || a.suspension_reason || '-')}${a.suspension_note ? ' · ' + E(a.suspension_note) : ''}</div><button class="g" data-a="agreact" data-id="${a.user_id}">إعادة تفعيل الحساب</button>`
+      : a.status === 'approved' ? `<details><summary>⛔ إيقاف حساب المعاين</summary><div class="box"><label>سبب الإيقاف (هيظهر للمعاين في التطبيق)<select id="asr-${a.user_id}"><option value="">اختر</option>${Object.entries(SUSP).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+      <label>تفاصيل إضافية (إجباري لو سبب آخر)<input id="asn-${a.user_id}"></label><button class="r" data-a="agsusp" data-id="${a.user_id}">إيقاف الحساب</button>
+      <div class="mu">أي طلب معلّق أو متقبّل معاه بيتحوّل لمعاين تاني.</div></div></details>` : ''}</div>`).join('') + '</section>';
+}
+
+const chatBox = (rid, ch, ro, title) => `<details data-chat="${rid}|${ch}"><summary>${title}${ro ? ' (قراءة فقط)' : ''}</summary><div class="box">
+  <div class="msgs" id="msgs-${rid}-${ch}"><div class="note">جاري التحميل…</div></div>
+  ${ro ? '' : `<div class="mu">⚠️ برجاء عدم التعامل خارج التطبيق.</div><label>رسالتك<input id="mi-${rid}-${ch}" maxlength="1000" placeholder="اكتب رسالة (ممنوع أرقام التليفون)"></label>
+  <button type="button" class="p" data-a="chatsend" data-id="${rid}" data-ch="${ch}">إرسال</button> `}<button type="button" class="s" data-a="chatload" data-id="${rid}" data-ch="${ch}">تحديث</button></div></details>`;
+async function loadChat(rid, ch) {
+  const bx = byId('msgs-' + rid + '-' + ch); if (!bx) return;
+  try {
+    const MS = await rpc('request_messages', {p_request: rid, p_channel: ch}), RL = {buyer: 'المشتري', seller: 'البائع', agent: 'المعاين'};
+    bx.innerHTML = MS?.length ? MS.map(m => `<div class="msg${m.mine ? ' mine' : ''}"><small class="mu">${m.mine ? 'أنت' : RL[m.sender_role] || ''} · ${new Date(m.created_at).toLocaleString('ar-EG', {dateStyle: 'short', timeStyle: 'short'})}</small><div>${E(m.body)}</div></div>`).join('') : '<div class="note">مفيش رسائل لسه.</div>';
+    bx.scrollTop = bx.scrollHeight;
+  } catch (e) { bx.innerHTML = `<div class="note">${E(e.message || e)}</div>`; }
+}
+async function loadSupport() {
+  const bx = byId('supmsgs'); if (!bx) return;
+  const {data, error} = await sb.from('support_messages').select('*').eq('user_id', me.id).order('id');
+  if (error) { bx.innerHTML = `<div class="note">${E(error.message)}</div>`; return; }
+  bx.innerHTML = data?.length ? data.map(m => `<div class="msg${m.sender === 'user' ? ' mine' : ''}"><small class="mu">${m.sender === 'user' ? 'أنت' : 'الدعم'}${m.category ? ' · ' + E(m.category) : ''} · ${new Date(m.created_at).toLocaleString('ar-EG', {dateStyle: 'short', timeStyle: 'short'})}</small><div>${E(m.body)}</div></div>`).join('') : '<div class="note">مفيش رسائل لسه. اكتب مشكلتك وهنرد عليك جوه التطبيق.</div>';
+  bx.scrollTop = bx.scrollHeight;
+}
+document.addEventListener('toggle', e => { const d = e.target; if (d.open && d.dataset?.chat) { const [rid, ch] = d.dataset.chat.split('|'); loadChat(rid, ch); } if (d.open && d.dataset?.sup) loadSupport(); if (d.open && d.dataset?.mchat) loadMChat(d.dataset.mchat); }, true);
+
+const RQ = [
+  ['attendance', 'هل حضر المعاين في الموعد المتفق عليه؟', [['on_time', 'حضر في الموعد'], ['late', 'حضر متأخر'], ['no_show', 'ما حضرش']]],
+  ['method', 'هل التزم بطريقة المعاينة المتفق عليها (يروح بدالك / يكون معاك)؟', [['full', 'نعم'], ['partial', 'جزئيًا'], ['none', 'لا']]],
+  ['conduct', 'هل كانت معاملته مع الأطراف محترمة ومهنية؟', [['good', 'نعم'], ['acceptable', 'مقبولة'], ['bad', 'لا']]],
+  ['honesty', 'هل نقل لك اللي حصل في المعاينة بأمانة ودقة؟', [['yes', 'نعم'], ['partly', 'جزئيًا'], ['no', 'لا']]],
+  ['offapp', 'هل طلب منك أي تعامل أو اتفاق خارج التطبيق (أرقام، فلوس، اتفاق جانبي)؟', [['no', 'لا'], ['yes', 'نعم']]]
+];
+const NEG = {attendance: 'no_show', conduct: 'bad', honesty: 'no', offapp: 'yes'};
+const FL = {off_app: 'تعامل خارج التطبيق', no_show: 'ما حضرش'};
+const starsTxt = n => { const k = Math.round(Number(n)); return '★'.repeat(k) + '☆'.repeat(5 - k) + ' ' + Number(n).toFixed(1); };
+const ansTxt = a => a ? RQ.map(([k, q, o]) => (o.find(x => x[0] === a[k]) || [0, '-'])[1]).join(' · ') : '';
+const SUPPORT_EMAIL = '';
+const ASSURE_WITH = '🤝 <b>طمّن بالك:</b> المعاين هيبقى معاك في المعاينة، وبيتواصل معاك إنت بس. مالوش أي تواصل ولا علاقة بالبائع، وبتقابله الأول في مكان المعاينة.';
+const ASSURE_INSTEAD = '🤝 <b>طمّن بالك:</b> المعاين هيروح بدالك، وبيتواصل مع البائع جوه التطبيق بس عشان ينسقوا مكان وميعاد المعاينة، وبعدها بيبلّغك إنت بالنتيجة. مفيش بينهم أي تواصل أو علاقة تانية.';
+const MECH_FEE = 800, MECH_PAY = 500;
+const ZONES = {'شرق القاهرة': ['مدينة نصر', 'مصر الجديدة', 'النزهة', 'المقطم', 'الشروق'], 'القاهرة الجديدة': ['التجمع الأول', 'التجمع الثالث والخامس', 'الرحاب', 'مدينتي', 'العاصمة الإدارية'], 'وسط القاهرة': ['وسط البلد', 'الزمالك', 'شبرا', 'العباسية', 'السيدة زينب'], 'جنوب القاهرة': ['المعادي', 'دار السلام', 'البساتين', 'حلوان', 'التبين'], 'شمال القاهرة': ['شبرا الخيمة', 'عين شمس', 'المطرية', 'المرج', 'العبور'], 'الهرم وفيصل': ['الهرم', 'فيصل', 'العمرانية', 'الطالبية', 'بولاق الدكرور'], 'قلب الجيزة': ['المهندسين', 'الدقي', 'العجوزة', 'إمبابة', 'الجيزة'], 'غرب الجيزة': ['6 أكتوبر', 'الشيخ زايد', 'حدائق أكتوبر', 'الحي المتميز', 'دريم لاند']};
+const MSV = {breakdown: 'عربيتي عطلت (ييجي لمكاني)', accompany: 'يرافقني لمركز الصيانة', diagnose: 'تشخيص عيب'};
+const SPECS = ['محرك', 'كهرباء', 'فرامل', 'تكييف', 'ناقل حركة', 'كاوتش وتوازن', 'سمكرة ودهان'];
+const MQ = [
+  ['attendance', 'هل حضر الميكانيكي في الموعد المتفق عليه؟', [['on_time', 'حضر في الموعد'], ['late', 'حضر متأخر'], ['no_show', 'ما حضرش']]],
+  ['method', 'هل التزم بالاتفاق على الخدمة والسعر؟', [['full', 'نعم'], ['partial', 'جزئيًا'], ['none', 'لا']]],
+  ['conduct', 'هل كانت معاملته محترمة ومهنية؟', [['good', 'نعم'], ['acceptable', 'مقبولة'], ['bad', 'لا']]],
+  ['honesty', 'هل كان أمينًا في التشخيص والسعر ومن غير مبالغة؟', [['yes', 'نعم'], ['partly', 'جزئيًا'], ['no', 'لا']]],
+  ['offapp', 'هل طلب منك أي تعامل أو اتفاق خارج التطبيق (أرقام، فلوس، اتفاق جانبي)؟', [['no', 'لا'], ['yes', 'نعم']]]
+];
+const MRS = {pending: 'في انتظار رد الميكانيكي', accepted: 'الميكانيكي قبل ✔', declined: 'الميكانيكي رفض الطلب', expired: 'انتهى وقت الطلب', cancelled: 'اتلغى', done: '✔ تمت الزيارة', mech_default: 'الميكانيكي أخل بالاتفاق', customer_default: 'العميل أخل بالاتفاق', disputed: '⚠️ بيراجعه الأدمن'};
+const FIXR = {fixed: 'العطل اتصلّح', needs_workshop: 'اتشخّص ومحتاج ورشة', not_solved: 'ما اتحلش'};
+const MECH_DISC = 'Car Exit منصة تكنولوجية بتوصّل صاحب العربية بالميكانيكي بس. المنصة مش طرف في الإصلاح، ومش مسؤولة عن جودته أو نتيجته أو أي تلف، والاتفاق عليه (وعلى تكلفة الإصلاح وقطع الغيار) بين الطرفين.';
+const NOTICE_MECH = '<div class="note" style="border:1px solid #e8a0a0;background:#fff0f0;border-radius:12px;padding:10px 12px;margin:10px 0">⚠️ <b>تنبيه للميكانيكيين:</b> برجاء عدم التعامل أو التواصل أو الاتفاق خارج التطبيق. أي تحايل أو تعامل خارج Car Exit هيعرّض حسابك للإيقاف.</div>';
+const hourTxt = h => h === 0 || h === 24 ? '12 منتصف الليل' : h < 12 ? h + ' صباحًا' : h === 12 ? '12 ظهرًا' : (h - 12) + ' مساءً';
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? E(u) : '';
+const SUSP = {off_app: 'تعامل أو تواصل خارج التطبيق', fraud: 'تحايل', no_show: 'عدم الالتزام بالموعد', complaints: 'شكاوى من العملاء', other: 'سبب آخر'};
+const NOTICE = '<div class="note" style="border:1px solid #f0c36d;background:#fff8e6;border-radius:12px;padding:10px 12px;margin:10px 0">⚠️ برجاء عدم التعامل أو التواصل خارج التطبيق. كل الاتفاقات والمحادثات والمدفوعات جوه Car Exit بتحمي حقك وحق الطرف التاني.</div>';
+const NOTICE_AGENT = '<div class="note" style="border:1px solid #e8a0a0;background:#fff0f0;border-radius:12px;padding:10px 12px;margin:10px 0">⚠️ <b>تنبيه للمعاينين:</b> برجاء عدم التعامل أو التواصل أو الاتفاق خارج التطبيق. أي تعامل خارج Car Exit هيعرّض حسابك للإيقاف.</div>';
+const SUG = {accurate: 'no_material_discrepancy', dispute: 'disputed', escalated: 'disputed', unsure: 'inconclusive'};
+const NDR = ['البائع ما حضرش', 'العربية مش موجودة في المكان', 'ظرف طارئ عندي', 'اتأجلت باتفاقنا', 'سبب تاني'];
+function ocSummary(oc, mp) {
+  const CK = {accurate: 'صحيحة', different: 'فيه اختلاف', unsure: 'مش متأكد'}, RS = {agree: 'موافق على ملاحظات المشتري', disagree: 'مش موافق'};
+  let h = `<div class="note">${oc.buyer_done ? 'المعاينة تمت في الموعد' : 'المعاينة ما تمتش: ' + E(oc.not_done_reason || '-')}${oc.disclosure_check ? ' · الإفصاحات: <b>' + CK[oc.disclosure_check] + '</b>' : ''}</div>`;
+  if (oc.diff_items?.length) h += `<div class="note">البنود المختلفة:<br>${oc.diff_items.map(i => '• ' + E(mp[String(i)] || '-')).join('<br>')}</div>`;
+  if (oc.diff_note) h += `<div class="note">شرح المشتري: ${E(oc.diff_note)}${oc.report_available ? '<br>📎 عنده تقرير من المركز' : ''}</div>`;
+  if (oc.buyer_note) h += `<div class="note">ملاحظة المشتري: ${E(oc.buyer_note)}</div>`;
+  if (oc.seller_response) h += `<div class="note">رد البائع: <b>${RS[oc.seller_response]}</b> · ${E(oc.seller_note || '')}${oc.seller_offer ? '<br>عرض البائع: ' + E(oc.seller_offer) : ''}</div>`;
+  if (oc.resolution) h += `<div class="note">${oc.resolution === 'agreed' ? '✔ المشتري أكد الاتفاق' : '🚩 المشتري صعّد للأدمن'}${oc.resolution_note ? ': ' + E(oc.resolution_note) : ''}</div>`;
+  return h;
+}
+function outcomeBox(r, oc, sc, its, ad, mine) {
+  const open = !['settled', 'cancelled'].includes(r.status), now = new Date(), mp = Object.fromEntries((its || []).map(i => [String(i.id), (CATS[i.category] || i.category) + ': ' + i.statement]));
+  const STG = {accurate: '✔ الإفصاحات صحيحة', not_done: '⚠️ المعاينة ما تمتش', unsure: '⏳ مستني تقرير المركز', dispute: '⚠️ اختلاف في الإفصاح', agreed: '✔ تم الاتفاق', escalated: '🚩 اتصعّد للأدمن'};
+  const startOk = sc?.status === 'accepted' && new Date(sc.proposed_at) <= now;
+  if (!oc && !(mine === 'buyer' && open && sc?.status === 'accepted')) return '';
+  let h = `<details${oc && ['dispute', 'not_done', 'escalated'].includes(oc.stage) ? ' open' : ''}><summary>📋 بعد المعاينة${oc ? ': ' + STG[oc.stage] : ''}</summary><div class="box">`;
+  if (oc) h += ocSummary(oc, mp);
+  if (mine === 'buyer' && !oc && open && !startOk) h += `<div class="note">🗓️ بعد ميعاد المعاينة (${new Date(sc.proposed_at).toLocaleDateString('ar-EG', {dateStyle: 'full'})}${sc.slot ? ' · ' + (SLOTS[sc.slot] || sc.slot) : ''}) هيظهر لك هنا سؤال تأكيد الانتهاء.</div>`;
+  if (mine === 'buyer' && open && startOk && (!oc || ['unsure', 'not_done'].includes(oc.stage))) {
+    const id = r.id;
+    h += `${oc ? '<div class="mu" style="margin-top:6px">تقدر تحدّث ردك:</div>' : ''}<b style="font-size:14px">1) هل تمت المعاينة في الموعد المتفق عليه؟</b>
+      <div class="pills"><label class="pill"><input type="radio" name="od-${id}" value="done"> ✔ تمت</label><label class="pill"><input type="radio" name="od-${id}" value="not_done"> ✖ ما تمتش</label></div>
+      <div id="odn-${id}" style="display:none"><label>سبب عدم إتمام المعاينة<select id="ors-${id}"><option value="">اختر</option>${NDR.map(x => `<option>${x}</option>`).join('')}</select></label></div>
+      <div id="odd-${id}" style="display:none"><b style="font-size:14px">2) هل إفصاحات البائع في التطبيق طلعت صحيحة؟</b>
+        <div class="pills"><label class="pill"><input type="radio" name="oc-${id}" value="accurate"> ✔ صحيحة</label><label class="pill"><input type="radio" name="oc-${id}" value="different"> ✖ فيه اختلاف</label><label class="pill"><input type="radio" name="oc-${id}" value="unsure"> 🤔 مستني تقرير المركز</label></div>
+        <div id="ocd-${id}" style="display:none"><div class="mu">اختار البنود اللي طلعت مختلفة:</div>
+          <div class="pills" style="flex-direction:column">${(its || []).map(i => `<label class="pill"><input type="checkbox" class="odi-${id}" value="${i.id}"> <span>${E(mp[String(i.id)])}</span></label>`).join('') || '<div class="note">مفيش بنود.</div>'}</div>
+          <label>اشرح الاختلاف (10 حروف على الأقل)<textarea id="odf-${id}" rows="3"></textarea></label>
+          <label class="pill" style="display:flex;margin:6px 0"><input type="checkbox" id="orp-${id}"> عندي تقرير من المركز (ارفعه من "رفع تقرير الفحص" لو أمكن)</label></div></div>
+      <label>ملاحظة إضافية (اختياري)<input id="ono-${id}"></label>
+      <button class="p" data-a="ocsubmit" data-id="${id}">إرسال ردي</button><div class="note">إجاباتك بتظهر للأدمن وللبائع.</div>`;
+  }
+  if (mine === 'buyer' && oc?.stage === 'accurate') h += '<div class="note" style="color:var(--ok)">تم تسجيل تأكيدك. المبلغ المرهون من البائع بيترد له بعد اعتماد الأدمن للتسوية.</div>';
+  if (mine === 'seller' && oc?.stage === 'accurate') h += '<div class="note" style="color:var(--ok)">المشتري أكد إن إفصاحاتك صحيحة ✔. مساهمتك المرهونة بتترد لك بعد اعتماد الأدمن للتسوية.</div>';
+  if (mine === 'seller' && open && oc && ['dispute', 'not_done'].includes(oc.stage)) {
+    const id = r.id;
+    h += `<div class="note"><b>المطلوب منك:</b> كلّم المشتري من <b>المحادثة جوه التطبيق</b> وحاولوا توصلوا لاتفاق، وسجّل ردك هنا.</div>
+      <div class="pills"><label class="pill"><input type="radio" name="sr-${id}" value="agree"${oc.seller_response === 'agree' ? ' checked' : ''}> أوافق على ملاحظاته</label><label class="pill"><input type="radio" name="sr-${id}" value="disagree"${oc.seller_response === 'disagree' ? ' checked' : ''}> مش موافق</label></div>
+      <label>ردك (10 حروف على الأقل)<textarea id="srn-${id}" rows="3">${E(oc.seller_note || '')}</textarea></label>
+      <label>عرض اتفاق (اختياري، مثلًا تخفيض سعر أو إصلاح)<input id="sro-${id}" value="${E(oc.seller_offer || '')}"></label>
+      <button class="p" data-a="ocrespond" data-id="${id}">إرسال ردي</button>`;
+  }
+  if (mine === 'buyer' && open && oc?.stage === 'dispute') {
+    const id = r.id;
+    h += `<label>ملاحظتك (اختياري)<input id="orn-${id}"></label>${oc.seller_response ? `<button class="g" data-a="ocresolve" data-v="agreed" data-id="${id}">اتفقنا ✔</button> ` : '<div class="note">مستني رد البائع. تقدر تتواصل معاه من المحادثة.</div>'}<button class="r" data-a="ocresolve" data-v="escalated" data-id="${id}">ما اتفقناش، صعّد للأدمن</button>`;
+  }
+  if (ad && oc) h += `<div class="mu" style="margin-top:6px">توصية للمراجعة: ${SUG[oc.stage] ? OUT[SUG[oc.stage]] : 'متابعة يدوية'} (اتحددت مسبقًا في قايمة النتيجة تحت).</div>`;
+  return h + '</div></details>';
+}
+
+const DEAL_FEE = 500, DEAL_PEN = 10;
+const DST = {proposed: 'العرض في انتظار موافقة البائع', agreed: 'تم الاتفاق، في انتظار دفع العربون', held: '🔒 العربون محجوز لحد التسجيل', completed: '✔ تمت عملية البيع', seller_default: 'البائع أخل بالاتفاق', buyer_default: 'المشتري أخل بالاتفاق', cancelled: 'اتلغت الصفقة', disputed: '⚠️ بيراجعها الأدمن', outside_pending: 'مستنيين تأكيد إتمام البيع', outside_sold: '✔ تمت عملية البيع (برا التطبيق)', outside_open: 'العربية رجعت للسوق', none_pending: 'مستنيين رد البائع', hidden: 'العربية متشالة من السوق'};
+const DANS = {done: 'تم التسجيل', other_defaulted: 'الطرف التاني ما حضرش أو رفض', postponed: 'اتأجل باتفاقنا', self_withdrew: 'أنا ما قدرتش أكمل'};
+const dtime = x => new Date(x).toLocaleString('ar-EG', {dateStyle: 'full', timeStyle: 'short'});
+function dealBox(r, d, oc, ad, mine) {
+  const open = !['cancelled'].includes(r.status), okStage = oc && ['accurate', 'agreed'].includes(oc.stage);
+  if (!d && !(mine === 'buyer' && okStage && open)) return mine === 'buyer' && open ? '<div class="note">🤝 <b>إتمام الشراء:</b> بيظهر هنا بعد ما تأكد في "بعد المعاينة" إن الإفصاحات صحيحة. وقتها تقدر تكمل جوه Car Exit بضمان، أو برا التطبيق، أو تقرر ما تشتريش.</div>' : '';
+  const T = 'الدفع جوه التطبيق بيشمل: العربون + رسوم خدمة ' + EGP(DEAL_FEE) + ' على المشتري (غير مستردة في كل الحالات، مقابل الضمان والتقنية).';
+  let h = `<details${d && ['proposed', 'agreed', 'disputed', 'none_pending', 'hidden'].includes(d.status) || (!d && mine === 'buyer') ? ' open' : ''}><summary>🤝 إتمام الشراء${d ? ': ' + (DST[d.status] || d.status) : ''}</summary><div class="box">`;
+  if (!d) {
+    const id = r.id;
+    h += `<b style="font-size:14px">المعاينة تمت والإفصاحات سليمة. هل حابب تكمل عملية الشراء؟</b>
+      <div class="pills" style="flex-direction:column"><label class="pill"><input type="radio" name="dp-${id}" value="in_app"> 🔒 أكمل جوه Car Exit بضمان</label>
+      <label class="pill"><input type="radio" name="dp-${id}" value="outside"> 🤝 هكمل مع البائع بره التطبيق</label>
+      <label class="pill"><input type="radio" name="dp-${id}" value="none"> ✖ مش هشتري / لسه بفكر</label></div>
+      <div id="dpo-${id}" style="display:none"><div class="note">تمام، مفيش مشكلة. بس خد بالك: التطبيق هيخرج من العملية، وأنت المتحمل لمسؤولية الشراء مع البائع بالكامل، لأننا أتحنا لك الشراء بضمان جوه Car Exit. وعربية البائع هتتشال من السوق وهنبلّغه.</div>
+        <label class="pill" style="display:flex"><input type="checkbox" id="dpx-${id}"> فاهم ومتحمل المسؤولية كاملة</label></div>
+      <div id="dpn-${id}" style="display:none" class="note">تمام. هنسأل البائع لو يحب يرجّع إعلانه للسوق.</div>
+      <div id="dpa-${id}" style="display:none"><div class="note">العربون بيتحجز عندنا ومبيوصلش للبائع غير بعد ما التسجيل يتم، فمتخافش إنه ياخده ويختفي. باقي المبلغ بتدفعه للبائع بأي طريقة بينكم.</div>
+        <div class="g2"><label>السعر المتفق عليه (جنيه)<input id="dpp-${id}" type="number" inputmode="numeric" min="1"></label><label>العربون (جنيه)<input id="dpe-${id}" type="number" inputmode="numeric" min="1"></label></div>
+        <label>ميعاد التسجيل<input id="dpd-${id}" type="datetime-local"></label><label>مكان التسجيل<input id="dpl-${id}" placeholder="مثال: الشهر العقاري، فرع مدينة نصر"></label>
+        <div class="note">${T}<br>لو البائع أخل: العربون كله بيترد لك. لو أخللت انت (ما حضرتش أو انسحبت): بيتخصم ${DEAL_PEN}% من العربون للبائع والباقي بيترد لك.</div>
+        <label class="pill" style="display:flex"><input type="checkbox" id="dpt-${id}"> قرأت الشروط وموافق</label></div>
+      <button class="p" data-a="dealstart" data-id="${id}">متابعة</button>`;
+    return h + '</div></details>';
+  }
+  const id = d.id, buyer = mine === 'buyer', seller = mine === 'seller', now = new Date();
+  if (d.path === 'in_app') h += `<div class="note">السعر: <b>${EGP(d.price)}</b> · العربون: <b>${EGP(d.deposit_egp)}</b>${d.appt_at ? '<br>🗓️ التسجيل: ' + dtime(d.appt_at) + ' · ' + E(d.appt_place || '') : ''}</div>`;
+  if (d.status === 'proposed' && seller) h += `<div class="note">المشتري عايز يكمل الشراء جوه التطبيق. العربون هيتحجز ويتحوّل لك أول ما التسجيل يتم. رسوم الخدمة ${EGP(DEAL_FEE)} بيدفعها المشتري، ومفيش أي خصم عليك. باقي المبلغ بيدفعه لك مباشرة.</div><button class="g" data-a="dealterms" data-v="1" data-id="${id}">أوافق على الشروط</button> <button class="r" data-a="dealterms" data-v="0" data-id="${id}">مش موافق</button>`;
+  if (d.status === 'proposed' && buyer) h += '<div class="note">مستنيين موافقة البائع على الشروط.</div>';
+  if (d.status === 'agreed' && buyer) h += `<div class="note">البائع وافق. ادفع العربون ${EGP(d.deposit_egp)} + رسوم الخدمة ${EGP(d.platform_fee_egp)} = <b>${EGP(Number(d.deposit_egp) + Number(d.platform_fee_egp))}</b> (محاكاة). العربون بيتحجز لحد التسجيل، والرسوم غير مستردة.</div><button class="p" data-a="dealpay" data-id="${id}">ادفع وأحجز العربية</button>`;
+  if (d.status === 'agreed' && seller) h += '<div class="note">وافقت على الشروط. مستنيين المشتري يدفع العربون.</div>';
+  if (d.status === 'held') {
+    const mineAns = buyer ? d.buyer_answer : d.seller_answer, otherAns = buyer ? d.seller_answer : d.buyer_answer;
+    h += `<div class="note">🔒 العربون المحجوز: ${EGP(d.deposit_egp)} · رسوم الخدمة ${EGP(d.platform_fee_egp)} (مدفوعة)</div>`;
+    if (d.pend_at) h += `<div class="note">ميعاد جديد مقترح: ${dtime(d.pend_at)}${d.pend_place ? ' · ' + E(d.pend_place) : ''}</div>` + (d.pend_by !== me.id && (buyer || seller) ? `<button class="g" data-a="dealresp" data-v="1" data-id="${id}">أوافق</button> <button class="r" data-a="dealresp" data-v="0" data-id="${id}">مش مناسب</button>` : '<div class="mu">مستني رد الطرف التاني</div>');
+    if ((buyer || seller) && !d.pend_at) h += `<details><summary>تغيير ميعاد التسجيل</summary><div class="box"><label>التاريخ والوقت<input id="drd-${id}" type="datetime-local"></label><label>المكان (اختياري)<input id="drl-${id}"></label><button class="p" data-a="dealresched" data-id="${id}">إرسال الاقتراح</button></div></details>`;
+    if ((buyer || seller) && d.appt_at && new Date(d.appt_at) <= now) {
+      if (mineAns) h += `<div class="note">إجابتك: <b>${DANS[mineAns]}</b>${otherAns ? '' : ' · مستنيين رد الطرف التاني'}</div>`;
+      else h += `<b style="font-size:14px">${buyer ? 'هل تم نقل الملكية باسمك؟' : 'هل تم التسجيل وهتستلم العربون؟'}</b>
+        <div class="pills" style="flex-direction:column">${Object.entries(DANS).map(([k, t]) => `<label class="pill"><input type="radio" name="da-${id}" value="${k}"> ${t}</label>`).join('')}</div>
+        <label>ملاحظة (اختياري)<input id="dan-${id}"></label><button class="p" data-a="dealanswer" data-id="${id}">إرسال</button><div class="note">لو الإجابتين اتطابقوا، العربون بيتوزع أوتوماتيك. لو اختلفوا، الأدمن بيراجع.</div>`;
+    } else if (buyer || seller) h += '<div class="note">بعد ميعاد التسجيل هيظهر لك هنا سؤال تأكيد إتمام البيع.</div>';
+  }
+  if (d.status === 'completed') h += `<div class="note" style="color:var(--ok)">✔ تمت عملية البيع. العربون ${EGP(d.payout_seller_egp)} اتحوّل للبائع (محاكاة)، والعربية اتشالت من السوق.</div>`;
+  if (d.status === 'seller_default') h += `<div class="note">البائع أخل بالاتفاق. العربون ${EGP(d.refund_buyer_egp)} اترد للمشتري كامل. رسوم الخدمة غير مستردة.</div>`;
+  if (d.status === 'buyer_default') h += `<div class="note">المشتري أخل بالاتفاق. اتخصم ${DEAL_PEN}% من العربون (${EGP(d.payout_seller_egp)}) للبائع، واترد للمشتري ${EGP(d.refund_buyer_egp)}. رسوم الخدمة غير مستردة.</div>`;
+  if (d.status === 'cancelled' && d.paid_at) h += `<div class="note">اتلغت الصفقة. العربون ${EGP(d.refund_buyer_egp)} اترد للمشتري كامل. رسوم الخدمة غير مستردة.</div>`;
+  if (d.status === 'cancelled' && !d.paid_at) h += '<div class="note">البائع رفض الشروط، ومفيش فلوس اتحركت.</div>';
+  if (d.status === 'disputed') h += '<div class="note">إجابات الطرفين مش متطابقة. الأدمن بيراجع وهيوزع العربون.</div>';
+  if (d.status === 'hidden') {
+    if (d.hidden_reason === 'outside') {
+      if (buyer) h += '<div class="note">اتفقتوا تكملوا برا التطبيق. <b>عملية الشراء مسؤوليتك بالكامل</b>، والتطبيق مش طرف فيها.</div>';
+      if (seller) h += '<div class="note">المشتري هيكمل معاك برا التطبيق، فعربيتك اتشالت من السوق. تقدر ترجّعها في أي وقت.</div>';
+    } else {
+      if (buyer) h += '<div class="note">البائع اختار يوقف إعلانه حاليًا.</div>';
+      if (seller) h += '<div class="note">عربيتك متشالة من السوق (اخترت ما ترجّعهاش). تقدر ترجّعها في أي وقت.</div>';
+    }
+    if (seller) h += `<button class="g" data-a="relist" data-id="${d.listing_id}">إعادة عرض الإعلان في السوق</button>`;
+  }
+  if (d.status === 'none_pending' && buyer) h += '<div class="note">سجّلنا إنك مش هتشتري العربية دلوقتي. سألنا البائع لو يحب يرجّع إعلانه للسوق.</div>';
+  if (d.status === 'none_pending' && seller) h += `<div class="note"><b>المشتري ما اشتراش العربية.</b> تحب نرجّع إعلانك للسوق؟</div><button class="g" data-a="dealnb" data-v="1" data-id="${id}">نعم، رجّعها</button> <button class="r" data-a="dealnb" data-v="0" data-id="${id}">لأ</button>`;
+  if (d.status === 'outside_open' && seller) h += '<div class="note">إعلانك ظاهر في السوق.</div>';
+  if (ad) {
+    h += `<div class="note">إجابة المشتري: ${DANS[d.buyer_answer] || '-'} · إجابة البائع: ${DANS[d.seller_answer] || '-'}${d.decided_by ? '<br>اتحسمت بواسطة: ' + (d.decided_by === 'admin' ? 'الأدمن' : 'النظام') + (d.decision_note ? ' · ' + E(d.decision_note) : '') : ''}</div>`;
+    if (['held', 'disputed'].includes(d.status)) h += `<label>ملاحظة القرار<input id="dnn-${id}"></label><div class="pills"><button class="g" data-a="dealdecide" data-v="completed" data-id="${id}">تم البيع (للبائع)</button><button class="r" data-a="dealdecide" data-v="seller_default" data-id="${id}">البائع أخل</button><button class="r" data-a="dealdecide" data-v="buyer_default" data-id="${id}">المشتري أخل</button><button class="s" data-a="dealdecide" data-v="cancelled" data-id="${id}">إلغاء بالاتفاق</button></div>`;
+  }
+  return h + '</div></details>';
+}
+
+function menuHtml() {
+  const KN = {seller: 'بائع', buyer: 'مشتري', agent: 'معاين', mechanic: 'ميكانيكي', owner: 'محتاج ميكانيكي'};
+  const sec = (t, b) => `<details class="msec"><summary>${t}</summary><div class="mbody">${b}</div></details>`;
+  const mechSec = KIND === 'mechanic'
+    ? sec('🔧 دورك وقواعد الإيقاف', `<ul><li>بتخدم عملاء في نطاقك: عطل في مكان العربية، مرافقة لمركز الصيانة، أو تشخيص عيب.</li><li>الزيارة <b>800 جنيه</b>: 500 ليك و300 للمنصة، وبتتحوّل لك لما الزيارة تتأكد.</li><li>${MECH_DISC}</li><li>أي تحايل أو تعامل خارج التطبيق هيعرّض حسابك للإيقاف.</li></ul>`)
+    : sec('🔧 ميكانيكي من Car Exit', `عربيتك عطلانة؟ أو عايز حد موثوق يرافقك للمركز ويطمّنك إن العطل اتصلّح فعلًا؟ أو مش قادر تشخّص عيب وخايف حد يضحك عليك؟ اختار ميكانيكي معتمد في منطقتك وشوف تقييمه. الزيارة <b>800 جنيه</b> بتتحصّل قبل الزيارة. ${MECH_DISC}`);
+  const role = KIND === 'agent'
+    ? sec('🛠️ دورك وقواعد الإيقاف', `<ul><li>لو المشتري حاضر معاك: بتتواصل معاه بس، ومفيش بينك وبين البائع أي تواصل.</li><li>لو المشتري مش هيحضر: بتتواصل مع البائع جوه التطبيق لتنسيق المعاينة، وبتبلّغ المشتري بالنتيجة.</li><li>بتستلم تقرير المركز، ويتم رفعه على المنصة.</li><li>بعد رفع التقرير بتتحوّل لك <b>700 جنيه</b> (من 1000، والمنصة 300).</li><li>أي تعامل أو تواصل خارج التطبيق هيعرّض حسابك للإيقاف. أسباب الإيقاف: تعامل خارج التطبيق، تحايل، عدم الالتزام بالموعد، شكاوى من العملاء.</li></ul>`)
+    : sec('🛠️ معاين من Car Exit', `مش قادر تروح؟ أو عايز عين خبيرة معاك؟ اختار معاين معتمد من محافظة العربية، وشوف تقييمه من مشترين قبلك. هو بيروح بدالك أو معاك، وممكن يلاحظ عيوب مش مذكورة. <br>${ASSURE_INSTEAD}<br>${ASSURE_WITH}<br> الأجر <b>1000 جنيه</b> بخلاف تمن المركز، بيتحصّل قبل المعاينة، وبيتحوّل للمعاين بعد رفع التقرير.`);
+  return `<div class="mhead"><b>القايمة</b><button class="s" data-a="closemenu" style="margin:0">إغلاق</button></div>
+    <div class="note">${E(me?.email || '')}<br>${admin ? 'أدمن' : KN[KIND] || ''}</div>
+    ${sec('ℹ️ عن Car Exit', 'Car Exit منصة وسيطة لبيع وشراء السيارات المستعملة بثقة. بنوفر فحص مستقل من مراكز معتمدة، وبنحمي العربون لحد ما التسجيل يتم، وبنوفر <b>معاين من جوه التطبيق</b> تختاره بنفسك حسب تقييمه، يروح يعاين العربية بدالك أو معاك. المنصة مش بتفحص السيارة ومش بتضمن حالتها، وتقرير المركز هو المرجع.')}
+    ${role}
+    ${KIND === 'agent' ? '' : mechSec}
+    ${sec('📜 الشروط والأحكام', `<ul><li>المنصة وسيط، ومركز الفحص جهة مستقلة.</li><li>الشراء بضمان: رسوم خدمة 500 جنيه على المشتري وغير مستردة.</li><li>العربون محجوز لحد التسجيل. لو البائع أخل بيترد كامل، ولو المشتري أخل 10% للبائع والباقي بيترد.</li><li>الشراء برا التطبيق مسؤولية الطرفين بالكامل.</li><li>ممنوع التعامل أو التواصل خارج التطبيق، والمخالفة ممكن توقف الحساب.</li><li>المعاين: 1000 جنيه، منها 700 له بعد رفع التقرير. ولو المشتري حاضر معاه بيتواصل مع المشتري بس. ولو المشتري مش هيحضر، بيتواصل مع البائع جوه التطبيق لتنسيق المعاينة وبيبلّغ المشتري بالنتيجة.</li><li>بيانات الإعلان والإفصاحات مسؤولية صاحبها.</li><li>خدمة الميكانيكي: الزيارة 800 جنيه (500 للميكانيكي)، والمنصة وسيط تكنولوجي ومش مسؤولة عن جودة الإصلاح أو نتيجته.</li><li>الوضع الحالي تجريبي، ومفيش فلوس حقيقية.</li></ul>`)}
+    ${sec('🔒 الخصوصية', 'رقم موبايلك محفوظ عند إدارة Car Exit بس، ومش بيظهر لأي مستخدم تاني. التواصل بين الأطراف بيتم جوه التطبيق.')}
+    ${admin ? '' : `<details class="msec" data-sup="1"><summary>💬 تواصل مع الدعم</summary><div class="mbody"><div class="note">لو عندك مشكلة أو شكوى أو اقتراح، ابعتها هنا وفريق Car Exit هيرد عليك جوه التطبيق.${SUPPORT_EMAIL ? ' أو راسلنا على <a href="mailto:' + E(SUPPORT_EMAIL) + '">' + E(SUPPORT_EMAIL) + '</a>' : ''}</div>
+      <div class="msgs" id="supmsgs"></div><label>نوع الرسالة<select id="supcat"><option>مشكلة في طلب</option><option>شكوى</option><option>سؤال</option><option>اقتراح</option><option>أخرى</option></select></label>
+      <label>رسالتك<textarea id="supbody" rows="3" maxlength="1000"></textarea></label><button class="p" data-a="supsend">إرسال</button></div></details>`}
+    ${sec('⚙️ التحكم', `<label>كلمة سر جديدة (6 أحرف على الأقل)<input id="np" type="password" autocomplete="new-password"></label><button class="p" data-a="chpass">تغيير كلمة السر</button>${admin ? '' : '<button class="s" data-a="reqdel" style="margin-top:8px">طلب حذف الحساب</button>'}`)}
+    <button class="r" data-a="menulogout" style="width:100%;margin-top:14px">تسجيل الخروج</button>
+    <div class="note" style="text-align:center">الإصدار التجريبي</div>`;
+}
+
+const mchatBox = (rid, ro) => `<details data-mchat="${rid}"><summary>💬 المحادثة${ro ? ' (قراءة فقط)' : ''}</summary><div class="box">
+  <div class="msgs" id="mmsgs-${rid}"><div class="note">جاري التحميل…</div></div>
+  ${ro ? '' : `<div class="mu">⚠️ برجاء عدم التعامل خارج التطبيق.</div><label>رسالتك<input id="mmi-${rid}" maxlength="1000" placeholder="اكتب رسالة (ممنوع أرقام التليفون)"></label>
+  <button type="button" class="p" data-a="mchatsend" data-id="${rid}">إرسال</button> `}<button type="button" class="s" data-a="mchatload" data-id="${rid}">تحديث</button></div></details>`;
+async function loadMChat(rid) {
+  const bx = byId('mmsgs-' + rid); if (!bx) return;
+  try {
+    const MS = await rpc('mech_chat', {p_request: rid}), RL = {customer: 'العميل', mechanic: 'الميكانيكي'};
+    bx.innerHTML = MS?.length ? MS.map(m => `<div class="msg${m.mine ? ' mine' : ''}"><small class="mu">${m.mine ? 'أنت' : RL[m.sender_role] || ''} · ${new Date(m.created_at).toLocaleString('ar-EG', {dateStyle: 'short', timeStyle: 'short'})}</small><div>${E(m.body)}</div></div>`).join('') : '<div class="note">مفيش رسائل لسه.</div>';
+    bx.scrollTop = bx.scrollHeight;
+  } catch (e) { bx.innerHTML = `<div class="note">${E(e.message || e)}</div>`; }
+}
+const mwhen = r => r.when_type === 'now' ? '⚡ دلوقتي' : '🗓️ ' + dtime(r.when_at);
+const mdays = (days, f, t) => (days?.length === 7 ? 'كل يوم' : (days || []).map(i => DAYN[i]).join('، ')) + ' · من ' + hourTxt(f) + ' لـ ' + hourTxt(t);
+const mexp = r => r.status === 'pending' && new Date(r.expires_at) < new Date();
+
+async function mechV() {
+  const {data: a} = await sb.from('mechanic_applications').select('*').eq('user_id', me.id).maybeSingle();
+  const st = {pending: 'قيد مراجعة الإدارة', approved: 'معتمد ✔', rejected: 'مرفوض'};
+  let h = `<section><h2>دورك كميكانيكي</h2><ul class="note" style="padding-inline-start:18px;margin:6px 0">
+    <li>بتخدم عملاء في نطاقك: عطل في مكان العربية، أو مرافقة لمركز الصيانة، أو تشخيص عيب.</li>
+    <li>للطلبات المستعجلة بتفتح <b>متاح دلوقتي</b> (بيقفل لوحده بعد 3 ساعات)، وللمواعيد بتحدد أيام وساعات شغلك.</li>
+    <li>الزيارة <b>800 جنيه</b>: 500 ليك و300 للمنصة، وبتتحوّل لك لما الزيارة تتأكد.</li>
+    <li>${MECH_DISC}</li><li>أي تحايل أو تعامل خارج التطبيق هيوقف حسابك.</li></ul></section>`;
+  if (a?.suspended) h = `<section style="border-color:#e8a0a0;background:#fff0f0"><h2>⛔ تم إيقاف حسابك</h2><div class="note"><b>السبب:</b> ${E(SUSP[a.suspension_reason] || a.suspension_reason || '-')}${a.suspension_note ? '<br>' + E(a.suspension_note) : ''}</div><div class="note">مش هتوصلك طلبات جديدة، وأي طلب كان معاك اتلغى واتردت رسومه للعميل. لو شايف إن ده حصل بالغلط، تواصل مع إدارة Car Exit.</div></section>` + h;
+  if (a) h += `<section><h2>حالة طلبك: ${st[a.status] || a.status}</h2><div class="note">${E(a.full_name)} · ${E(a.zone)}<br>🕒 ${E(mdays(a.work_days, a.work_from, a.work_to))}<br>🔧 ${E((a.specialties || []).join('، ') || '-')} · ${E((a.services || []).map(k => MSV[k]).join('، '))}</div>${a.status === 'rejected' && a.admin_note ? `<div class="box">ملاحظة الإدارة: ${E(a.admin_note)}</div>` : ''}</section>`;
+  if (a?.status === 'approved' && !a.suspended) h += await mechJobsV(a);
+  if (!a || a.status === 'rejected') h += `<section><h2>سجّل كميكانيكي</h2><p class="note">التسجيل بيتراجع من الإدارة قبل الاعتماد.</p>
+    <label>الاسم بالكامل<input id="mf-name" value="${E(a?.full_name || '')}"></label>
+    <label>نطاق شغلك<select id="mf-zone"><option value="">اختر</option>${Object.entries(ZONES).map(([z, L]) => `<option value="${z}"${a?.zone === z ? ' selected' : ''}>${z} (${L.join('، ')})</option>`).join('')}</select></label>
+    <b style="font-size:14px">تخصصاتك</b><div class="pills">${SPECS.map(x => `<label class="pill"><input type="checkbox" class="ms-spec" value="${x}"${a?.specialties?.includes(x) ? ' checked' : ''}> ${x}</label>`).join('')}</div>
+    <b style="font-size:14px">الخدمات اللي بتقدمها</b><div class="pills" style="flex-direction:column">${Object.entries(MSV).map(([k, t]) => `<label class="pill"><input type="checkbox" class="ms-svc" value="${k}"${a?.services?.includes(k) ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+    <b style="font-size:14px">أيام الشغل</b>
+    <div class="pills"><label class="pill"><input type="checkbox" id="av-all"> كل يوم</label>${[6, 0, 1, 2, 3, 4, 5].map(i => `<label class="pill"><input type="checkbox" class="av-day" value="${i}"${a?.work_days?.includes(i) ? ' checked' : ''}> ${DAYN[i]}</label>`).join('')}</div>
+    <div class="g2"><label>من الساعة<select id="mf-from">${Array.from({length: 24}, (_, i) => `<option value="${i}"${(a?.work_from ?? 9) === i ? ' selected' : ''}>${hourTxt(i)}</option>`).join('')}</select></label>
+    <label>لحد الساعة<select id="mf-to">${Array.from({length: 24}, (_, i) => `<option value="${i + 1}"${(a?.work_to ?? 21) === i + 1 ? ' selected' : ''}>${hourTxt(i + 1)}</option>`).join('')}</select></label></div>
+    <label>سنين الخبرة (اختياري)<input id="mf-years" type="number" inputmode="numeric" min="0" value="${E(a?.experience_years ?? '')}"></label>
+    <button class="p" data-a="applymech">إرسال للإدارة</button></section>`;
+  return h;
+}
+
+async function mechJobsV(a) {
+  const on = a.available_until && new Date(a.available_until) > new Date();
+  const {data: R} = await sb.from('mech_requests').select('*').eq('mechanic_id', me.id).order('created_at', {ascending: false}).limit(50);
+  const ids = (R || []).map(r => r.id);
+  const {data: LC} = ids.length ? await sb.from('mech_request_locations').select('*').in('request_id', ids) : {data: []};
+  const LM = Object.fromEntries((LC || []).map(x => [x.request_id, x]));
+  (R || []).filter(mexp).forEach(r => sb.rpc('expire_mech_request', {p_id: r.id}));
+  const earn = (R || []).filter(r => ['done', 'customer_default'].includes(r.status)).reduce((t, r) => t + Number(r.payout_mech_egp), 0);
+  const hold = (R || []).filter(r => r.status === 'accepted').length * MECH_PAY;
+  let h = `<section><h2>التوفر</h2><div class="note">${on ? '🟢 متاح دلوقتي لحد ' + new Date(a.available_until).toLocaleTimeString('ar-EG', {timeStyle: 'short'}) : '⚪ مش متاح دلوقتي'}</div>
+    <button class="${on ? 'r' : 'g'}" data-a="mechavail" data-v="${on ? 0 : 1}">${on ? 'إيقاف التوفر' : 'أنا متاح دلوقتي (3 ساعات)'}</button>
+    <div class="mu">صفحتك بتتحدّث لوحدها وهي مفتوحة. مفيش إشعارات، فافتح التطبيق وانت متاح.</div></section>
+    <section><h2>طلبات الزيارة</h2><div class="cards"><div><small>اتحوّل لك</small><b>${EGP(earn)}</b></div><div><small>في الانتظار</small><b>${EGP(hold)}</b></div></div>`;
+  h += (R || []).length ? R.map(r => {
+    const x = mexp(r) ? 'expired' : r.status, lc = LM[r.id], mins = Math.max(0, Math.ceil((new Date(r.expires_at) - new Date()) / 60000));
+    let c = `<div class="box"><b>${MSV[r.service]}</b> · ${MRS[x] || x}<div class="note">🚗 ${E(r.car)}<br>🔧 ${E(r.problem)}<br>📍 ${E(r.area)} · ${E(r.zone)}<br>${mwhen(r)} · مستحقاتك ${EGP(MECH_PAY)}</div>`;
+    if (x === 'pending') c += `<div class="mu">رد خلال ${mins} دقيقة</div><button class="g" data-a="mechrespond" data-v="1" data-id="${r.id}">أقبل</button> <button class="r" data-a="mechrespond" data-v="0" data-id="${r.id}">مش مناسب</button>`;
+    if (lc) c += `<div class="note">📌 ${E(lc.location_text)}${safeUrl(lc.map_link) ? ` · <a href="${safeUrl(lc.map_link)}" target="_blank" rel="noopener">الموقع على الخريطة</a>` : ''}</div>`;
+    if (['accepted', 'done', 'mech_default', 'customer_default', 'disputed'].includes(x)) c += mchatBox(r.id);
+    if (x === 'accepted') c += r.mech_answer ? `<div class="note">إجابتك: <b>${{done: 'الزيارة تمت', customer_no_show: 'العميل ما حضرش', postponed: 'اتأجلت باتفاقنا', self_no_show: 'أنا ما قدرتش أروح'}[r.mech_answer]}</b> · مستنيين العميل</div>`
+      : `<b style="font-size:14px">بعد الزيارة:</b><div class="pills" style="flex-direction:column">${[['done', 'الزيارة تمت'], ['customer_no_show', 'العميل ما حضرش أو مش موجود'], ['postponed', 'اتأجلت باتفاقنا'], ['self_no_show', 'أنا ما قدرتش أروح']].map(([k, t]) => `<label class="pill"><input type="radio" name="mc-${r.id}" value="${k}"> ${t}</label>`).join('')}</div><button class="p" data-a="mechconfirm" data-id="${r.id}">إرسال</button>`;
+    if (x === 'done') c += `<div class="note" style="color:var(--ok)">✔ تمت الزيارة. ${EGP(r.payout_mech_egp)} اتحوّل لك (محاكاة).${r.rating_score != null ? '<br>تقييمك: ' + starsTxt(r.rating_score) : ''}</div>`;
+    if (x === 'customer_default') c += `<div class="note">العميل أخل بالاتفاق. ${EGP(r.payout_mech_egp)} اتحوّل لك.</div>`;
+    return c + '</div>';
+  }).join('') : '<div class="note">مفيش طلبات لسه.</div>';
+  return h + '</section>';
+}
+
+async function fixV() {
+  const {data: R} = await sb.from('mech_requests').select('*').eq('customer_id', me.id).order('created_at', {ascending: false}).limit(50);
+  const ids = (R || []).map(r => r.id);
+  const {data: LC} = ids.length ? await sb.from('mech_request_locations').select('*').in('request_id', ids) : {data: []};
+  const LM = Object.fromEntries((LC || []).map(x => [x.request_id, x]));
+  (R || []).filter(mexp).forEach(r => sb.rpc('expire_mech_request', {p_id: r.id}));
+  let h = `<section><h2>🔧 ميكانيكي من Car Exit</h2><div class="note">عربيتك عطلانة؟ عايز حد يرافقك لمركز الصيانة ويطمّنك إن العطل اتصلّح؟ مش قادر تشخّص عيب وخايف حد يضحك عليك؟ اختار ميكانيكي معتمد في منطقتك وشوف تقييمه.</div><div class="note">⚠️ ${MECH_DISC}</div></section>`;
+  h += `<section id="mrform"><details${(R || []).length ? '' : ' open'}><summary><b>اطلب ميكانيكي</b></summary><div class="box">
+    <label>الخدمة<select id="mrs">${Object.entries(MSV).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+    <label>العربية (الموديل والسنة)<input id="mrc" placeholder="مثال: هيونداي إلنترا 2018"></label>
+    <label>المشكلة (10 حروف على الأقل)<textarea id="mrp" rows="3" maxlength="500"></textarea></label>
+    <b style="font-size:14px">فين العربية؟</b>
+    <div class="pills" style="flex-direction:column"><label class="pill"><input type="radio" name="mrl" value="spot" checked> 🚗 عربيتي واقفة أو عطلانة في مكان معين</label><label class="pill"><input type="radio" name="mrl" value="home"> 🏠 تعالى تحت بيتي</label></div>
+    <label>العنوان أو المكان بالتفصيل<input id="mrt" placeholder="الشارع + علامة مميزة"></label>
+    <label>لينك الموقع على الخريطة (اختياري)<input id="mrm" dir="ltr" placeholder="https://maps.google.com/..."></label>
+    <label>منطقتك<select id="mra"><option value="">اختر</option>${Object.entries(ZONES).map(([z, L]) => `<optgroup label="${z}">${L.map(x => `<option value="${z}|${x}">${x}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    <b style="font-size:14px">إمتى؟</b>
+    <div class="pills"><label class="pill"><input type="radio" name="mrw" value="now" checked> ⚡ دلوقتي حالًا</label><label class="pill"><input type="radio" name="mrw" value="later"> 🗓️ يوم وساعة</label></div>
+    <div id="mrdw" style="display:none"><label>التاريخ والوقت<input id="mrd" type="datetime-local"></label></div>
+    <button type="button" class="s" data-a="mechlist">اعرض الميكانيكيين المتاحين</button>
+    <div id="mrlist" class="pills" style="flex-direction:column"></div>
+    <div class="note">الزيارة <b>${EGP(MECH_FEE)}</b> بتتحصّل دلوقتي (محاكاة)، وبتترد كاملة لو الميكانيكي رفض أو ما حضرش. تكلفة الإصلاح وقطع الغيار بينك وبين الميكانيكي. الطلب المستعجل بيستنى رد الميكانيكي 10 دقايق.</div>
+    <label class="pill" style="display:flex"><input type="checkbox" id="mrx"> فاهم إن Car Exit منصة وسيطة وغير مسؤولة عن الإصلاح</label>
+    <button class="p" data-a="mechsend">إرسال الطلب</button></div></details></section>`;
+  h += `<section><h2>طلباتي</h2>` + ((R || []).length ? R.map(r => {
+    const x = mexp(r) ? 'expired' : r.status, lc = LM[r.id], mins = Math.max(0, Math.ceil((new Date(r.expires_at) - new Date()) / 60000));
+    let c = `<div class="box"><b>${MSV[r.service]}</b> · ${MRS[x] || x}<div class="note">🛠️ ${E(r.mechanic_name)}<br>🚗 ${E(r.car)}<br>📍 ${E(r.area)}${lc ? ' · ' + E(lc.location_text) : ''}<br>${mwhen(r)} · ${EGP(r.fee_egp)}</div>`;
+    if (x === 'pending') c += `<div class="mu">مستني رد الميكانيكي (${mins} دقيقة)</div><button class="r" data-a="mechcancel" data-id="${r.id}">إلغاء الطلب</button>`;
+    if (['declined', 'expired', 'cancelled'].includes(x)) c += `<div class="note">الرسوم ${EGP(r.fee_egp)} اتردت لك كاملة. تقدر تطلب ميكانيكي تاني.</div>`;
+    if (['accepted', 'done', 'mech_default', 'customer_default', 'disputed'].includes(x)) c += mchatBox(r.id);
+    if (x === 'accepted' && !r.customer_answer && new Date(r.when_at) <= new Date()) {
+      c += `<b style="font-size:14px">هل تمت الزيارة؟</b><div class="pills" style="flex-direction:column">${[['done', 'تمت'], ['mech_no_show', 'الميكانيكي ما حضرش'], ['postponed', 'اتأجلت باتفاقنا'], ['self_no_show', 'أنا ما قدرتش أكمل']].map(([k, t]) => `<label class="pill"><input type="radio" name="mv-${r.id}" value="${k}"> ${t}</label>`).join('')}</div>
+        <div id="mvd-${r.id}" style="display:none"><label>نتيجة الزيارة<select id="mvf-${r.id}"><option value="">اختر</option>${Object.entries(FIXR).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label>
+        ${MQ.map(([k, q, o]) => `<b style="font-size:14px">${q}</b><div class="pills">${o.map(([v, t]) => `<label class="pill"><input type="radio" name="mq-${k}-${r.id}" value="${v}"> ${t}</label>`).join('')}</div>`).join('')}
+        <label>تفاصيل (إجباري لو فيه إجابة سلبية)<textarea id="mvc-${r.id}" rows="2"></textarea></label></div>
+        <button class="p" data-a="mechreport" data-id="${r.id}">إرسال</button><div class="note">التقييم بيتحسب أوتوماتيك من إجاباتك.</div>`;
+    } else if (x === 'accepted' && !r.customer_answer) c += '<div class="note">بعد ميعاد الزيارة هيظهر لك هنا سؤال تأكيد إن الزيارة تمت.</div>';
+    if (x === 'accepted' && r.customer_answer) c += '<div class="note">سجّلت إجابتك. مستنيين الميكانيكي يأكد.</div>';
+    if (x === 'done') c += `<div class="note" style="color:var(--ok)">✔ تمت الزيارة: ${FIXR[r.fixed_result] || '-'}${r.rating_score != null ? '<br>تقييم الميكانيكي: ' + starsTxt(r.rating_score) : ''}</div>`;
+    if (x === 'mech_default') c += `<div class="note">الميكانيكي أخل بالاتفاق. الرسوم ${EGP(r.refund_customer_egp)} اتردت لك كاملة.</div>`;
+    if (x === 'customer_default') c += '<div class="note">اتسجّل إنك ما حضرتش. الرسوم اتحوّلت (500 للميكانيكي و300 للمنصة).</div>';
+    if (x === 'disputed') c += '<div class="note">إجابات الطرفين مش متطابقة. الأدمن بيراجع وهيحسم.</div>';
+    return c + '</div>';
+  }).join('') : '<div class="note">مفيش طلبات لسه.</div>') + '</section>';
+  return h;
+}
+
+async function mechAdminV() {
+  let AG; try { AG = await rpc('admin_mechanic_applications'); } catch (e) { return ''; }
+  const {data: MR} = await sb.from('mech_requests').select('*').order('created_at', {ascending: false}).limit(300);
+  const RA = {}; (MR || []).filter(r => r.status === 'done' && r.rating_score != null).forEach(r => (RA[r.mechanic_id] = RA[r.mechanic_id] || []).push(r));
+  const nm = Object.fromEntries((AG || []).map(a => [a.user_id, a.full_name]));
+  const FLG = (MR || []).filter(r => r.rating_flag), DSP = (MR || []).filter(r => r.status === 'disputed');
+  const st = {pending: 'قيد المراجعة', approved: 'معتمد', rejected: 'مرفوض'};
+  const rt = id => { const L = RA[id] || []; if (!L.length) return '<div class="note">⭐ مفيش تقييمات لسه</div>'; const avg = L.reduce((t, x) => t + Number(x.rating_score), 0) / L.length; return `<div class="note">⭐ ${avg.toFixed(1)} (${L.length} زيارة)${L.length >= 3 && avg < 3 ? ' · <b style="color:#c0392b">⚠️ تقييم منخفض، راجع الإيقاف</b>' : ''}</div>`; };
+  let h = `<section><h2>🔧 الميكانيكيين (${(AG || []).filter(a => a.status === 'pending').length} جديد)</h2>`;
+  if (FLG.length) h += `<div class="box" style="border-color:#e8a0a0;background:#fff0f0"><b>🚩 بلاغات من العملاء (${FLG.length})</b>${FLG.slice(0, 6).map(r => `<div class="note">${E(nm[r.mechanic_id] || r.mechanic_name)} · ${FL[r.rating_flag] || r.rating_flag}${r.rating_comment ? ' · ' + E(r.rating_comment) : ''}</div>`).join('')}</div>`;
+  if (DSP.length) h += `<div class="box" style="border-color:#f0b4b4"><b>⚠️ زيارات متنازع عليها (${DSP.length})</b>${DSP.map(r => `<div class="note"><b>${E(r.mechanic_name)}</b> · ${MSV[r.service]} · العميل: ${E({done: 'تمت', mech_no_show: 'الميكانيكي ما حضرش', postponed: 'اتأجلت', self_no_show: 'هو ما قدرش'}[r.customer_answer] || '-')} · الميكانيكي: ${E({done: 'تمت', customer_no_show: 'العميل ما حضرش', postponed: 'اتأجلت', self_no_show: 'هو ما قدرش'}[r.mech_answer] || '-')}</div>${mchatBox(r.id, true)}<label>ملاحظة القرار<input id="mdn-${r.id}"></label><div class="pills"><button class="g" data-a="mdecide" data-v="done" data-id="${r.id}">تمت الزيارة</button><button class="r" data-a="mdecide" data-v="mech_default" data-id="${r.id}">الميكانيكي أخل</button><button class="r" data-a="mdecide" data-v="customer_default" data-id="${r.id}">العميل أخل</button><button class="s" data-a="mdecide" data-v="cancelled" data-id="${r.id}">إلغاء</button></div>`).join('')}</div>`;
+  h += (AG || []).map(a => `<div class="box"><b>${E(a.full_name)}</b> · ${st[a.status] || a.status}${a.suspended ? ' · <b style="color:#c0392b">⛔ موقوف</b>' : ''}
+    <div class="note">📧 ${E(a.email)} · 📞 ${a.phone ? `<a href="tel:${E(a.phone)}">${E(a.phone)}</a>` : 'مفيش رقم'}<br>📍 ${E(a.zone)}<br>🕒 ${E(mdays(a.work_days, a.work_from, a.work_to))}<br>🔧 ${E((a.specialties || []).join('، ') || '-')} · ${E((a.services || []).map(k => MSV[k]).join('، '))} · خبرة ${a.experience_years ?? '-'} سنة</div>
+    ${a.status === 'approved' ? rt(a.user_id) : ''}
+    ${a.status === 'pending' ? `<label>ملاحظة<input id="mn-${a.user_id}"></label><button class="p" data-a="mrev" data-v="1" data-id="${a.user_id}">اعتماد</button> <button class="r" data-a="mrev" data-v="0" data-id="${a.user_id}">رفض</button>` : ''}
+    ${a.suspended ? `<div class="note">سبب الإيقاف: ${E(SUSP[a.suspension_reason] || a.suspension_reason || '-')}${a.suspension_note ? ' · ' + E(a.suspension_note) : ''}</div><button class="g" data-a="mreact" data-id="${a.user_id}">إعادة تفعيل الحساب</button>`
+      : a.status === 'approved' ? `<details><summary>⛔ إيقاف حساب الميكانيكي</summary><div class="box"><label>سبب الإيقاف (هيظهر له)<select id="msr-${a.user_id}"><option value="">اختر</option>${Object.entries(SUSP).map(([k, t]) => `<option value="${k}">${t}</option>`).join('')}</select></label><label>تفاصيل (إجباري لو سبب آخر)<input id="msn-${a.user_id}"></label><button class="r" data-a="msusp" data-id="${a.user_id}">إيقاف الحساب</button><div class="mu">أي طلب معلّق أو متقبّل معاه بيتلغى وبيترد للعميل.</div></div></details>` : ''}</div>`).join('') || '<div class="note">مفيش ميكانيكيين لسه.</div>';
+  const recent = (MR || []).slice(0, 8);
+  if (recent.length) h += `<details><summary>آخر الطلبات</summary><div class="box">${recent.map(r => `<div class="note">${E(r.mechanic_name)} · ${MSV[r.service]} · ${MRS[r.status] || r.status} · ${E(r.area)}</div>`).join('')}</div></details>`;
+  return h + '</section>';
+}
+
+function stepper(r, sc, rep, oc, d) {
+  const appt = sc?.status === 'accepted', started = appt && new Date(sc.proposed_at) <= new Date();
+  const steps = [['طلب الفحص', true], ['موافقة البائع', !!r.seller_accepted_at], ['ميعاد المعاينة', appt], ['تقرير الفحص', !!rep], ['تأكيد بعد المعاينة', !!oc],
+    ['إتمام الشراء', !!d && !['proposed', 'agreed', 'held', 'disputed', 'none_pending'].includes(d.status)]];
+  const cur = steps.findIndex(x => !x[1]);
+  const why = {1: 'مستنيين موافقة البائع.', 2: 'مستنيين الاتفاق على ميعاد المعاينة.', 3: 'مستنيين رفع تقرير الفحص.',
+    4: appt && !started ? `بيفتح بعد ميعاد المعاينة (${new Date(sc.proposed_at).toLocaleDateString('ar-EG', {dateStyle: 'full'})}${sc.slot ? ' · ' + (SLOTS[sc.slot] || sc.slot) : ''}).` : 'المشتري يجاوب: هل تمت المعاينة والإفصاحات صحيحة؟',
+    5: oc && ['accurate', 'agreed'].includes(oc.stage) ? 'المشتري يختار: يكمل جوه التطبيق بضمان، أو برا التطبيق، أو ما يشتريش.' : 'بيظهر بعد ما المشتري يأكد إن الإفصاحات صحيحة (أو يتفقوا على الاختلاف).'};
+  return `<div class="note" style="margin:8px 0"><div class="pills" style="gap:6px">${steps.map(([t, ok], i) => `<span class="pill" style="padding:4px 10px;font-size:12px;opacity:${ok || i === cur ? 1 : .55}">${ok ? '✅' : i === cur ? '⏳' : '🔒'} ${t}</span>`).join('')}</div>${cur >= 1 ? `<div>الخطوة الجاية: <b>${steps[cur][0]}</b> — ${why[cur] || ''}</div>` : ''}</div>`;
+}
+
+function qaBox(r, L, ad, mine) {
+  L = L || [];
+  const open = !['settled', 'cancelled'].includes(r.status), pend = L.filter(x => !x.answer).length;
+  if (!L.length && !(mine === 'buyer' && open)) return '';
+  let h = `<details${(mine === 'seller' && pend) ? ' open' : ''}><summary>❓ أسئلة إضافية عن السيارة${L.length ? ' (' + L.length + ')' : ''}${mine === 'seller' && pend ? ' · ' + pend + ' مستني ردك' : ''}</summary><div class="box">`;
+  h += L.length ? L.map(x => `<div class="note"><b>س:</b> ${E(x.question)}<br>${x.answer ? '<b>ج (البائع):</b> ' + E(x.answer) : '<span class="mu">في انتظار رد البائع</span>'}</div>${mine === 'seller' && !x.answer ? `<label>إجابتك<textarea id="qaa-${x.id}" rows="2"></textarea></label><button class="p" data-a="qaanswer" data-id="${x.id}">إرسال الإجابة</button>` : ''}`).join('') : '<div class="note">مفيش أسئلة لسه.</div>';
+  if (mine === 'buyer' && open) h += `<label>اسأل البائع عن حالة السيارة<input id="qaq-${r.id}" maxlength="300" placeholder="مثال: هل اتغيّرت فيها أي قطعة؟"></label><button class="p" data-a="qaask" data-id="${r.id}">إرسال السؤال</button>`;
+  return h + '<div class="note">إجابات البائع بتتسجل كجزء من إفصاحاته وبتظهر للأدمن. برجاء عدم التعامل خارج التطبيق.</div></div></details>';
+}
+
+function agentBox(r, j, sc, rt) {
+  const open = !['settled', 'cancelled'].includes(r.status), buyer = r.buyer_id === me.id;
+  const MD = {instead: 'يروح بدالك', with: 'يكون معاك'};
+  const ST = {pending: 'في انتظار موافقته', accepted: 'وافق ✔', declined: 'رفض الطلب، اختار معاين تاني', paid: 'اتحوّلت له مستحقاته', refunded: 'اترد رسوم المعاين'};
+  let h = '';
+  if (j) {
+    const seller = r.seller_id === me.id;
+    h += `<div class="box"><b>🛠️ المعاين: ${E(j.agent_name)}</b> · ${MD[j.mode] || ''}<div class="mu" style="margin:4px 0">${seller ? (j.mode === 'instead' ? 'المشتري بعت المعاين ده يعاين العربية بدله. تواصل معاه من المحادثة لتنسيق المكان والميعاد.' : 'المشتري هيحضر ومعاه معاين من Car Exit.') : (j.mode === 'instead' ? 'المعاين بيتواصل مع البائع بس لتنسيق المعاينة، وبيبلّغك إنت بالنتيجة.' : 'المعاين بيتواصل معاك إنت بس، ومالوش أي تواصل ولا علاقة بالبائع.')}</div><div class="mu">${ST[j.status] || j.status} · الرسوم ${EGP(j.fee_egp)}${j.status === 'accepted' ? ' (بتتحوّل له بعد رفع التقرير)' : ''}</div>`;
+    h += '</div>';
+  }
+  if (buyer && open && sc?.slot && (!j || ['declined', 'refunded'].includes(j.status))) {
+    h += `<details><summary>${j ? 'اختار معاين تاني' : 'اختار معاين (بدل ما تروح بنفسك)'}</summary><div class="box">
+      <label>طريقة المعاينة<select id="am-${r.id}"><option value="instead">معاين يروح بدالي (+1000 جنيه)</option><option value="with">معاين يكون معايا (+1000 جنيه)</option></select></label>
+      <button type="button" class="s" data-a="agents2" data-id="${r.id}" data-l="${r.listing_id}" data-d="${ymd(new Date(sc.proposed_at))}" data-s="${E(sc.slot)}">اعرض المعاينين المتاحين</button>
+      <div class="pills" style="flex-direction:column" id="agl2-${r.id}"></div>
+      <button type="button" class="p" data-a="pickagent" data-id="${r.id}">تأكيد المعاين</button></div></details>`;
+  }
+  if (buyer && j && ['accepted', 'paid'].includes(j.status) && sc && new Date(sc.proposed_at) <= new Date()) {
+    h += rt ? `<div class="note">تقييم المعاين (محسوب من إجاباتك): <b>${starsTxt(rt.stars)}</b>${rt.flag ? ' · 🚩 ' + FL[rt.flag] : ''}${rt.comment ? '<br>' + E(rt.comment) : ''}</div>`
+      : `<details open><summary>⭐ قيّم المعاين: جاوب على الأسئلة</summary><div class="box">
+        ${RQ.map(([k, q, o]) => `<b style="font-size:14px">${q}</b><div class="pills">${o.map(([v, t]) => `<label class="pill"><input type="radio" name="rq-${k}-${r.id}" value="${v}"> ${t}</label>`).join('')}</div>`).join('')}
+        <label>تفاصيل (إجباري لو فيه إجابة سلبية)<textarea id="rtc-${r.id}" rows="2"></textarea></label>
+        <button class="p" data-a="rateagent" data-id="${r.id}">إرسال</button>
+        <div class="note">التقييم بيتحسب أوتوماتيك من إجاباتك، وبيظهر للأدمن وللمشترين التانيين.</div></div></details>`;
+  }
+  return h;
+}
+
+function schedBox(r, sc, det) {
+  const fmt = d => sc?.slot ? new Date(d).toLocaleDateString('ar-EG', {dateStyle: 'full'}) + ' · ' + (SLOTS[sc.slot] || sc.slot) : new Date(d).toLocaleString('ar-EG', {dateStyle: 'full', timeStyle: 'short'}), loc = sc?.location ? ' · ' + E(sc.location) : '', own = sc?.proposed_by === me.id;
+  let h = '<div class="box"><b>ميعاد الفحص</b>';
+  if (sc?.status === 'accepted') h += `<div style="color:var(--ok)">✔ متفق عليه: ${fmt(sc.proposed_at)}${loc}</div>`;
+  else if (sc?.status === 'proposed') {
+    h += `<div>${own ? 'اقترحت' : 'الطرف التاني اقترح'}: ${fmt(sc.proposed_at)}${loc}</div>`;
+    h += own ? '<div class="mu">في انتظار رد الطرف التاني</div>' : `<button class="g" data-a="rsched" data-v="1" data-id="${r.id}">أوافق</button> <button class="r" data-a="rsched" data-v="0" data-id="${r.id}">مش مناسب</button>`;
+  } else if (sc?.status === 'declined') h += '<div class="mu">الميعاد المقترح اترفض. اقترح ميعاد تاني.</div>';
+  if (sc?.status !== 'accepted') h += `<details><summary>${sc ? 'اقترح ميعاد تاني' : 'اقترح ميعاد'}</summary>
+    ${hasAvail(det) ? availSelects(det, 's', r.id) : `<label>التاريخ والوقت<input id="sd-${r.id}" type="datetime-local"></label>`}<label>المكان (مركز الفحص أو عنوان السيارة)<input id="sl-${r.id}" value="${hasAvail(det) ? E([det.inspection_governorate, det.inspection_area].filter(Boolean).join(' · ')) : ''}"></label>
+    <button class="p" data-a="psched" data-id="${r.id}">إرسال الاقتراح</button></details>`;
+  return h + '</div>';
+}
+
+function phonesLine(r, j, UP) {
+  const w = (lbl, id) => { const u = UP[id]; return u ? `${lbl}: ${E(u.email)} · ${u.phone ? `<a href="tel:${E(u.phone)}">${E(u.phone)}</a>` : '<b style="color:#c0392b">مفيش رقم</b>'}` : ''; };
+  const t = [w('المشتري', r.buyer_id), w('البائع', r.seller_id), j ? w('المعاين', j.agent_id) : ''].filter(Boolean).join('<br>');
+  return t ? `<div class="note">📞 ${t}</div>` : '';
+}
+
+function card(r, L, ad, items, SC = {}, LD = {}, AJ = {}, OC = {}, UP = {}, RT = {}, DL = {}, QA = {}) {
+  const s = one(r.settlements), rep = one(r.inspection_reports), mine = r.buyer_id === me.id ? 'buyer' : r.seller_id === me.id ? 'seller' : null, res = s?.calc_result;
+  let h = `<section><div class="top"><b>${E(L[r.listing_id] || 'إعلان')}</b><span class="chip">${ST[r.status] || r.status}</span></div>
+    <div class="mu">${E(r.center?.name)} · ${M(r.center_fee_listed)}${r.center_discount_bps ? ` (خصم ${r.center_discount_bps / 100}%)` : ''} · ${mine ? 'أنت ' + RES[mine] : 'طلب ' + r.id.slice(0, 8)}</div>`;
+  if (mine && r.status !== 'cancelled') h += stepper(r, SC[r.id], rep, OC[r.id], DL[r.id]);
+  if ((mine || ad) && r.seller_accepted_at) h += qaBox(r, QA[r.id], ad, mine);
+  if (ad && !mine) h += phonesLine(r, AJ[r.id], UP);
+  if (mine && r.seller_accepted_at && !['settled', 'cancelled'].includes(r.status)) h += '<div class="note">🔒 الإعلان معلّق طول ما الطلب شغال، ويتفتح تاني لو الطلب اتلغى أو التسوية خلصت.</div>';
+  if (mine === 'seller' && !r.seller_accepted_at) h += `<button class="p" data-a="accept" data-id="${r.id}">أوافق وأحوّل مساهمتي (محاكاة)</button>`;
+  if (mine && !['settled', 'cancelled'].includes(r.status)) h += schedBox(r, SC[r.id], LD[r.listing_id]);
+  if (mine) h += agentBox(r, AJ[r.id], SC[r.id], RT[r.id]);
+  const agentOn = AJ[r.id] && ['accepted', 'paid'].includes(AJ[r.id].status);
+  if (mine && r.seller_accepted_at) h += chatBox(r.id, 'seller', false, mine === 'buyer' ? '💬 محادثة مع البائع' : '💬 محادثة مع المشتري');
+  if (mine === 'buyer' && agentOn) h += chatBox(r.id, 'agent', false, '💬 محادثة مع المعاين');
+  if (mine === 'seller' && agentOn && AJ[r.id].mode === 'instead' && r.seller_accepted_at) h += chatBox(r.id, 'agent_seller', false, '💬 محادثة مع المعاين');
+  if (ad && !mine) {
+    if (r.seller_accepted_at) h += chatBox(r.id, 'seller', true, '💬 محادثة المشتري والبائع');
+    if (agentOn) h += chatBox(r.id, 'agent', true, '💬 محادثة المشتري والمعاين');
+    if (agentOn && AJ[r.id].mode === 'instead') h += chatBox(r.id, 'agent_seller', true, '💬 محادثة المعاين والبائع');
+  }
+  if ((mine || ad) && r.seller_accepted_at) h += outcomeBox(r, OC[r.id], SC[r.id], items[r.disclosure_snapshot_id], ad, mine);
+  if ((mine || ad) && r.seller_accepted_at) h += dealBox(r, DL[r.id], OC[r.id], ad, mine);
+  if (!rep && ['funds_received', 'inspection_scheduled', 'inspection_completed'].includes(r.status) && (mine || ad)) h += `<details><summary>رفع تقرير الفحص</summary><div class="box">
+    <label>هوية السيارة (موديل / شاسيه)<input id="vh-${r.id}"></label><label>اسم المركز<input id="cn-${r.id}" value="${E(r.center?.name)}"></label>
+    <label>قيود الفحص (اختياري)<input id="lm-${r.id}"></label>
+    <label>النتائج: سطر لكل نتيجة. اختياري تبدأ بدرجة: info أو minor أو moderate أو major أو critical ثم | ثم الوصف<textarea id="fd-${r.id}" rows="4" placeholder="major|لحام في الشاسيه الأمامي"></textarea></label>
+    <button class="p" data-a="report" data-id="${r.id}">رفع التقرير</button></div></details>`;
+  if (rep) {
+    h += `<details open><summary>التقرير: ${E(rep.vehicle_identity)} · ${E(rep.center_name)}</summary><div class="box">${(rep.report_findings || []).map(f => `<div>• [${E(f.severity)}] ${E(f.description)}</div>`).join('') || 'لا توجد نتائج مسجلة'}
+      ${rep.limitations ? `<div class="mu">القيود: ${E(rep.limitations)}</div>` : ''}
+      <div class="mu">${rep.counterpart_response ? 'رد الطرف التاني: ' + (rep.counterpart_response === 'accepted' ? 'قبول' : 'اعتراض: ' + E(rep.response_reason)) : 'مهلة الرد حتى ' + new Date(rep.response_deadline).toLocaleString('ar-EG')}</div></div></details>`;
+    if (mine && !rep.counterpart_response && rep.uploaded_by !== me.id)
+      h += `<button class="g" data-a="resp" data-v="accepted" data-id="${r.id}">أقبل التقرير</button> <button class="r" data-a="resp" data-v="disputed" data-id="${r.id}">أعترض</button>`;
+  }
+  if (res) {
+    const row = (n, x) => `<tr><td>${n}</td><td>${M(res.paid)}</td><td>${M(x.share)}</td><td>${M(x.commission)}</td><td><b style="color:var(--ok)">${M(x.refund)}</b></td></tr>`;
+    h += `<div class="box"><b>${s.approved_at ? 'التسوية' : 'معاينة التسوية'} (سيناريو ${E(s.scenario)}) · المسؤول: ${RES[res.responsible]}</b><div class="mu">${E(res.why)}</div>
+      <table><tr><th></th><th>حوّل</th><th>الفحص</th><th>العمولة</th><th>يترد</th></tr>${row('المشتري', res.buyer)}${row('البائع', res.seller)}</table>
+      <div class="mu">للمركز ${M(res.center_payout)} · إيراد المنصة ${M(res.platform_revenue)}${res.review ? ' · محتاجة قرار الأدمن' : ''}</div></div>`;
+  }
+  if (ad) {
+    if (s && !s.approved_at && !s.requires_admin_review) h += `<button class="p" data-a="settle" data-v="approve" data-id="${r.id}">اعتماد التسوية</button>`;
+    if (s?.approved_at && r.status === 'refund_pending') h += `<button class="g" data-a="settle" data-v="complete" data-id="${r.id}">إتمام الاسترداد (محاكاة)</button>`;
+    if (!s?.approved_at && r.status !== 'settled') {
+      const id = r.id, fnd = rep?.report_findings || [], its = items[r.disclosure_snapshot_id] || [];
+      h += `<details><summary>مراجعة الأدمن</summary><div class="box"><label>النتيجة<select id="o-${id}">${Object.entries(OUT).map(([k, v]) => `<option value="${k}"${k === SUG[OC[r.id]?.stage] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label>ملاحظة المراجعة (10 حروف على الأقل)<textarea id="n-${id}" rows="2"></textarea></label>
+        <div class="mu" style="margin-top:8px">للمخالفة الجوهرية فقط: لازم ربط بإفصاح وملاحظة ودليل</div>
+        <label>بند الإفصاح<select id="it-${id}"><option value="">-</option>${its.map(i => `<option value="${i.id}">${E(CATS[i.category] || i.category)}: ${E(i.statement)}</option>`).join('')}</select></label>
+        <label>ملاحظة التقرير<select id="fi-${id}"><option value="">-</option>${fnd.map(f => `<option value="${f.id}">[${E(f.severity)}] ${E(f.description)}</option>`).join('')}</select></label>
+        <label>الدليل (مفصول بفاصلة)<input id="ev-${id}"></label><label style="display:flex;gap:8px;align-items:flex-start"><input id="at-${id}" type="checkbox" style="width:auto;margin-top:5px">أؤكد إن العيب لم يُفصح عنه وليس تآكلًا عاديًا</label>
+        <div class="mu" style="margin-top:8px">لغير الحاسم أو النزاع أو الإلغاء بعد الفحص: قرار الأدمن</div>
+        <label>القرار<select id="dc-${id}"><option value="">معاينة تلقائية</option><option value="buyer">المشتري يتحمل</option><option value="seller">البائع يتحمل</option><option value="split">تقسيم</option></select></label>
+        <label>نسبة المشتري % (للتقسيم)<input id="pc-${id}" type="number" min="0" max="100" value="50"></label>
+        <button class="s" data-a="review" data-id="${id}">حفظ ومعاينة التسوية</button></div></details>`;
+    }
+  }
+  return h + '</section>';
+}
+
+const pageBusy = () => {
+  if (document.querySelector('#mrform details[open]') || document.querySelector('#drawer:not([hidden])') || document.activeElement?.matches?.('input,textarea,select')) return true;
+  return [...document.querySelectorAll('#v input, #v textarea')].some(x => !x.closest('#mrform') && (x.type === 'radio' || x.type === 'checkbox' ? x.checked : x.type !== 'hidden' && !!x.value));
+};
+setInterval(() => { if (me && ['mech', 'fix'].includes(tab) && !pageBusy()) render(); }, 15000);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a, id = b.dataset.id, v = x => byId(x + '-' + id)?.value;
+  const H = {
+    savecfg: () => {
+      const u = $('#cu').value.trim().replace(/\/+$/, ''), k = $('#ck').value.trim();
+      if (!/^https:\/\/.+/.test(u)) return toast('اللينك لازم يبدأ بـ https://', 1);
+      if (k.length < 20) return toast('المفتاح غير مكتمل', 1);
+      if (k.startsWith('sb_secret_')) return toast('ده مفتاح سري. استخدم المفتاح العام (anon / publishable) بس.', 1);
+      try { const pl = JSON.parse(atob(k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); if (pl.role === 'service_role') return toast('ده مفتاح service_role السري. استخدم المفتاح anon بس.', 1); } catch (e) {}
+      SB_URL = u; SB_KEY = k;
+      try { localStorage.setItem('carexit_cfg', JSON.stringify({u, k})); } catch (e) { toast('الجهاز مش بيحفظ الإعدادات، هتحتاج تلصقهم كل مرة', 1); }
+      boot();
+    },
+    resetcfg: () => { e.preventDefault(); try { localStorage.removeItem('carexit_cfg'); } catch (x) {} SB_URL = 'PASTE_SUPABASE_URL'; SB_KEY = 'PASTE_ANON_KEY'; me = null; render(); },
+    login: () => run(async () => { const {error} = await sb.auth.signInWithPassword({email: $('#em').value.trim(), password: $('#pw').value}); if (error) throw error; }),
+    signup: () => run(async () => { const {data, error} = await sb.auth.signUp({email: $('#em').value.trim(), password: $('#pw').value}); if (error) throw error; if (!data.session) toast('اتبعت إيميل تأكيد. أكّد الإيميل وبعدها ادخل.'); }),
+    logout: () => run(async () => { await sb.auth.signOut(); }),
+    tab: () => { tab = id; render(); },
+    quote: async () => { try {
+      const q = await rpc('quote', {p_center: v('c')}), fee = q.fee, mm = v('mm'), ag = mm && mm !== 'self' ? `<div class="row"><span>رسوم المعاين (بتتحصّل قبل المعاينة)</span><span>${EGP(1000)}</span></div>` : '';
+      byId('q-' + id).innerHTML = `<div class="box"><div class="row"><span>سعر الفحص</span><span>${M(fee)}</span></div><div class="row"><span>عمولة المنصة</span><span>${M(q.commission)}</span></div>
+        <div class="row"><span>هتحوّل</span><span class="big">${M(q.per_party)}</span></div><div class="row"><span>إجمالي المحصّل من الطرفين</span><span>${M(q.total)}</span></div>${ag}
+        <div class="mu" style="margin-top:6px">لو العربية مطابقة لإفصاحات البائع: بتتحمل ${M(q.per_party)} والبائع يترد له ${M(fee)}.<br>لو ثبتت مخالفة جوهرية: البائع يتحمل وبيترد لك ${M(fee)}.<br>لو غير حاسم أو نزاع: مراجعة من الأدمن.<br>🔒 أول ما البائع يوافق على طلبك الإعلان بيتعلّق قدام باقي المشترين، ويتفتح تاني لو الطلب اتلغى أو التسوية خلصت.</div>
+        <button class="p" data-a="req" data-id="${id}">أوافق على السياسة وأطلب الفحص</button></div>`;
+    } catch (e) { toast(e.message || String(e), 1); } },
+    req: () => { let note = '';
+      return run(async () => {
+        const dsel = byId('md-' + id), dv = v('md'), sl = v('ms');
+        const mode = v('mm') || 'self', agent = mode !== 'self' ? document.querySelector(`input[name="agr-${id}"]:checked`)?.value : null;
+        if (mode !== 'self' && !agent) throw new Error('اختار المعاين من القايمة (اضغط اعرض المعاينين المتاحين)');
+        if (dsel && (!dv || !sl)) throw new Error('اختار تاريخ ووقت المعاينة المناسب ليك');
+        await rpc('create_request', {p_listing: id, p_center: v('c')});
+        tab = 'mine';
+        if (dsel) try {
+          const {data: rq} = await sb.from('inspection_requests').select('id').eq('listing_id', id).eq('buyer_id', me.id).order('created_at', {ascending: false}).limit(1);
+          await rpc('propose_schedule', {p_id: rq[0].id, p_at: slotDate(dv, sl).toISOString(), p_location: dsel.dataset.loc || null, p_slot: sl});
+          note = ' وميعاد المعاينة اتبعت للبائع.';
+          if (agent) try { await rpc('request_agent', {p_request: rq[0].id, p_agent: agent, p_mode: mode}); note += ' وطلب المعاين اتبعت له.'; }
+          catch (e2) { note += ' بس المعاين ما اتسجلش (' + (e2.message || e2) + ')، اختاره من طلباتي.'; }
+        } catch (e) { note = ' بس الميعاد ما اتسجلش، اقترحه من طلباتي.'; }
+      }, () => 'تم تسجيل الطلب. مساهمتك اتسجلت (محاكاة).' + note); },
+    kind: () => run(async () => { await rpc('set_my_kind', {p_kind: id}); KIND = id; tab = id === 'agent' ? 'agent' : id === 'mechanic' ? 'mech' : id === 'owner' ? 'fix' : id === 'seller' ? 'new' : 'market'; }),
+    applyagent: () => run(async () => {
+      const f = x => (byId(x)?.value || '').trim();
+      const days = [...document.querySelectorAll('.av-day:checked')].map(x => +x.value), slots = [...document.querySelectorAll('.av-slot:checked')].map(x => x.value);
+      if (f('ag-name').length < 3) throw new Error('اكتب اسمك بالكامل');
+      if (!f('ag-gov')) throw new Error('اختار محافظة العمل');
+      if (!days.length) throw new Error('اختار يوم واحد على الأقل للشغل');
+      if (!slots.length) throw new Error('اختار فترة واحدة على الأقل للشغل');
+      await rpc('apply_agent', {p_name: f('ag-name'), p_phone: '', p_gov: f('ag-gov'), p_days: days, p_slots: slots, p_years: f('ag-years') ? parseInt(f('ag-years'), 10) : null, p_relation: f('ag-rel') || null, p_note: null});
+    }, 'تم إرسال طلبك للإدارة.'),
+    agents: async () => { try {
+      const dv = v('md'), sl = v('ms');
+      if (!dv || !sl) throw new Error('اختار تاريخ ووقت المعاينة الأول');
+      byId('agl-' + id).innerHTML = renderAgents(await rpc('available_agents', {p_listing: id, p_date: dv, p_slot: sl}), 'agr-' + id);
+    } catch (e) { toast(e.message || String(e), 1); } },
+    agents2: async () => { try {
+      byId('agl2-' + id).innerHTML = renderAgents(await rpc('available_agents', {p_listing: b.dataset.l, p_date: b.dataset.d, p_slot: b.dataset.s}), 'agr2-' + id);
+    } catch (e) { toast(e.message || String(e), 1); } },
+    pickagent: () => run(async () => {
+      const ag = document.querySelector(`input[name="agr2-${id}"]:checked`)?.value;
+      if (!ag) throw new Error('اختار معاين من القايمة');
+      await rpc('request_agent', {p_request: id, p_agent: ag, p_mode: v('am') || 'instead'});
+    }, 'تم إرسال الطلب للمعاين.'),
+    agsusp: async () => {
+      if (!v('asr')) return toast('اختار سبب الإيقاف', 1);
+      if (!confirm('تأكيد إيقاف حساب المعاين؟ السبب هيظهر له في التطبيق.')) return;
+      return run(() => rpc('suspend_agent', {p_user: id, p_reason: v('asr'), p_note: (v('asn') || '').trim() || null}), 'تم إيقاف الحساب.');
+    },
+    agreact: async () => { if (!confirm('تأكيد إعادة تفعيل الحساب؟')) return; return run(() => rpc('reactivate_agent', {p_user: id}), 'تم تفعيل الحساب.'); },
+    dealstart: () => run(async () => {
+      const path = document.querySelector(`input[name="dp-${id}"]:checked`)?.value;
+      if (!path) throw new Error('اختار طريقة إتمام الشراء');
+      if (path === 'outside' && !byId('dpx-' + id)?.checked) throw new Error('أكّد إنك فاهم ومتحمل المسؤولية');
+      const a = {p_request: id, p_path: path};
+      if (path === 'in_app') {
+        const price = Number(v('dpp')), dep = Number(v('dpe')), at = v('dpd') ? new Date(v('dpd')) : null, pl = (v('dpl') || '').trim();
+        if (!(price > 0) || !(dep > 0) || dep > price) throw new Error('اكتب سعر وعربون صحيحين (العربون مش أكبر من السعر)');
+        if (!at || isNaN(at) || at <= new Date()) throw new Error('اختار ميعاد تسجيل في المستقبل');
+        if (pl.length < 3) throw new Error('اكتب مكان التسجيل');
+        if (!byId('dpt-' + id)?.checked) throw new Error('وافق على شروط الضمان الأول');
+        Object.assign(a, {p_price: price, p_deposit: dep, p_appt: at.toISOString(), p_place: pl});
+      }
+      await rpc('start_deal', a);
+    }, 'تم تسجيل اختيارك.'),
+    dealterms: () => run(() => rpc('respond_deal_terms', {p_deal: id, p_accept: b.dataset.v === '1'}), 'تم تسجيل ردك.'),
+    dealpay: () => run(() => rpc('pay_deal', {p_deal: id}), 'تم حجز العربون (محاكاة).'),
+    dealresched: () => run(async () => {
+      const at = v('drd') ? new Date(v('drd')) : null;
+      if (!at || isNaN(at) || at <= new Date()) throw new Error('اختار ميعاد في المستقبل');
+      await rpc('reschedule_deal', {p_deal: id, p_at: at.toISOString(), p_place: (v('drl') || '').trim() || null});
+    }, 'تم إرسال الميعاد الجديد.'),
+    dealresp: () => run(() => rpc('respond_reschedule', {p_deal: id, p_accept: b.dataset.v === '1'}), 'تم تسجيل ردك.'),
+    dealanswer: () => run(async () => {
+      const a = document.querySelector(`input[name="da-${id}"]:checked`)?.value;
+      if (!a) throw new Error('اختار إجابة');
+      await rpc('answer_deal', {p_deal: id, p_answer: a, p_note: (v('dan') || '').trim() || null});
+    }, 'تم تسجيل إجابتك.'),
+    dealnb: () => run(() => rpc('respond_not_buying', {p_deal: id, p_relist: b.dataset.v === '1'}), 'تم تسجيل ردك.'),
+    relist: () => run(() => rpc('relist_listing', {p_listing: id}), 'اتعاد عرض الإعلان في السوق.'),
+    dealdecide: async () => {
+      if (!confirm('تأكيد القرار؟ ده بيحدد توزيع العربون.')) return;
+      return run(() => rpc('admin_decide_deal', {p_deal: id, p_outcome: b.dataset.v, p_note: (v('dnn') || '').trim() || null}), 'تم حسم الصفقة.');
+    },
+    rateagent: () => run(async () => {
+      const ans = {}, c = (v('rtc') || '').trim();
+      let neg = false;
+      for (const [k] of RQ) {
+        const val = document.querySelector(`input[name="rq-${k}-${id}"]:checked`)?.value;
+        if (!val) throw new Error('جاوب على كل الأسئلة');
+        ans[k] = val; if (NEG[k] === val) neg = true;
+      }
+      if (neg && c.length < 10) throw new Error('اكتب تفاصيل (10 حروف على الأقل) عشان فيه إجابة سلبية');
+      await rpc('rate_agent', {p_request: id, p_answers: ans, p_comment: c || null});
+    }, 'شكرًا. تم حساب التقييم من إجاباتك.'),
+    agjob: () => run(() => rpc('respond_agent_job', {p_job: id, p_accept: b.dataset.v === '1'}), 'تم تسجيل ردك.'),
+    agrev: () => run(() => rpc('review_agent', {p_user: id, p_approve: b.dataset.v === '1', p_fee: null, p_note: v('an') || null}), 'تم تسجيل القرار.'),
+    psched: () => run(async () => {
+      const slot = v('ss'), d = v('sd'), at = slot ? (d ? slotDate(d, slot) : null) : (d ? new Date(d) : null);
+      if (!at || isNaN(at)) throw new Error('اختار التاريخ والوقت');
+      if (at <= new Date()) throw new Error('الميعاد لازم يكون في المستقبل');
+      await rpc('propose_schedule', {p_id: id, p_at: at.toISOString(), p_location: (v('sl') || '').trim() || null, p_slot: slot || null});
+    }, 'تم إرسال الميعاد المقترح.'),
+    rsched: () => run(() => rpc('respond_schedule', {p_id: id, p_accept: b.dataset.v === '1'}), 'تم تسجيل ردك.'),
+    accept: () => run(async () => {
+      await rpc('accept_request', {p_id: id});
+      try { await rpc('respond_schedule', {p_id: id, p_accept: true}); } catch (e) {}
+    }, 'تمت الموافقة وتسجيل مساهمتك والميعاد (محاكاة).'),
+    ocsubmit: () => run(async () => {
+      const rv = n => document.querySelector(`input[name="${n}-${id}"]:checked`)?.value, t = x => (byId(x + '-' + id)?.value || '').trim();
+      const done = rv('od'); if (!done) throw new Error('جاوب: هل تمت المعاينة في الموعد؟');
+      const a = {p_request: id, p_done: done === 'done', p_reason: null, p_check: null, p_items: [], p_diff_note: null, p_report: false, p_note: t('ono') || null};
+      if (done === 'not_done') { a.p_reason = t('ors'); if (!a.p_reason) throw new Error('اختار سبب عدم إتمام المعاينة'); }
+      else {
+        a.p_check = rv('oc'); if (!a.p_check) throw new Error('جاوب: هل إفصاحات البائع طلعت صحيحة؟');
+        if (a.p_check === 'different') {
+          a.p_items = [...document.querySelectorAll(`.odi-${id}:checked`)].map(x => x.value);
+          a.p_diff_note = t('odf'); if (a.p_diff_note.length < 10) throw new Error('اشرح الاختلاف (10 حروف على الأقل)');
+          a.p_report = !!byId('orp-' + id)?.checked;
+        }
+      }
+      await rpc('submit_meeting_outcome', a);
+    }, 'تم تسجيل ردك وهيظهر للأدمن.'),
+    ocrespond: () => run(async () => {
+      const r = document.querySelector(`input[name="sr-${id}"]:checked`)?.value, n = (v('srn') || '').trim();
+      if (!r) throw new Error('اختار: موافق ولا مش موافق');
+      if (n.length < 10) throw new Error('اكتب ردك (10 حروف على الأقل)');
+      await rpc('respond_meeting_dispute', {p_request: id, p_response: r, p_note: n, p_offer: (v('sro') || '').trim() || null});
+    }, 'تم تسجيل ردك وهيظهر للمشتري وللأدمن.'),
+    ocresolve: () => run(() => rpc('resolve_meeting_dispute', {p_request: id, p_resolution: b.dataset.v, p_note: (v('orn') || '').trim() || null}), 'تم التسجيل.'),
+    savephone: () => run(async () => { await rpc('set_my_phone', {p_phone: byId('ph').value}); PH_OK = true; }, 'تم حفظ رقمك.'),
+    applymech: () => run(async () => {
+      const f = x => (byId(x)?.value || '').trim(), all = c => [...document.querySelectorAll(c + ':checked')].map(x => x.value);
+      const days = all('.av-day').map(Number), svc = all('.ms-svc'), from = +byId('mf-from').value, to = +byId('mf-to').value;
+      if (f('mf-name').length < 3) throw new Error('اكتب اسمك بالكامل');
+      if (!f('mf-zone')) throw new Error('اختار نطاق شغلك');
+      if (!svc.length) throw new Error('اختار خدمة واحدة على الأقل');
+      if (!days.length) throw new Error('اختار يوم واحد على الأقل');
+      if (to <= from) throw new Error('ساعة النهاية لازم تكون بعد ساعة البداية');
+      await rpc('apply_mechanic', {p_name: f('mf-name'), p_zone: f('mf-zone'), p_specialties: all('.ms-spec'), p_services: svc, p_years: f('mf-years') ? parseInt(f('mf-years'), 10) : null, p_days: days, p_from: from, p_to: to});
+    }, 'تم إرسال طلبك للإدارة.'),
+    mechavail: () => run(() => rpc('set_mech_available', {p_on: b.dataset.v === '1'}), 'تم التحديث.'),
+    mechrespond: () => run(async () => { const r = await rpc('respond_mech_request', {p_id: id, p_accept: b.dataset.v === '1'}); if (r === 'expired') throw new Error('الطلب انتهى وقته'); }, 'تم تسجيل ردك.'),
+    mechconfirm: () => run(async () => {
+      const v2 = document.querySelector(`input[name="mc-${id}"]:checked`)?.value; if (!v2) throw new Error('اختار إجابة');
+      await rpc('mech_confirm', {p_id: id, p_visit: v2});
+    }, 'تم تسجيل إجابتك.'),
+    mechcancel: () => run(() => rpc('cancel_mech_request', {p_id: id}), 'اتلغى الطلب واتردت الرسوم.'),
+    mechlist: async () => { try {
+      const sv = byId('mrs').value, [zone, area] = (byId('mra').value || '').split('|'), when = document.querySelector('input[name="mrw"]:checked')?.value, wd = byId('mrd')?.value;
+      if (!zone) throw new Error('اختار منطقتك الأول');
+      if (when === 'later' && !wd) throw new Error('اختار التاريخ والوقت');
+      const A = await rpc('available_mechanics', {p_zone: zone, p_service: sv, p_when_type: when, p_when: when === 'later' ? new Date(wd).toISOString() : null});
+      byId('mrlist').innerHTML = A?.length ? A.map(a => `<label class="pill"><input type="radio" name="mrmech" value="${a.mechanic_id}"> <span><b>${E(a.full_name)}</b> ${a.rating_count ? '⭐ ' + Number(a.rating_avg).toFixed(1) + ' (' + a.rating_count + ')' : '· جديد'}<br><small class="mu">✔ معتمد من Car Exit${a.jobs_done ? ' · ' + a.jobs_done + ' زيارة' : ''}${a.specialties?.length ? ' · ' + E(a.specialties.join('، ')) : ''}${a.experience_years != null ? ' · خبرة ' + a.experience_years + ' سنة' : ''}</small></span></label>`).join('') : '<div class="note">مفيش ميكانيكيين متاحين دلوقتي في منطقتك بالشروط دي. جرّب ميعاد تاني.</div>';
+    } catch (e) { toast(e.message || String(e), 1); } },
+    mechsend: () => run(async () => {
+      const f = x => (byId(x)?.value || '').trim(), [zone, area] = (byId('mra').value || '').split('|'), when = document.querySelector('input[name="mrw"]:checked')?.value, wd = byId('mrd')?.value;
+      const mech = document.querySelector('input[name="mrmech"]:checked')?.value, lt = document.querySelector('input[name="mrl"]:checked')?.value;
+      if (f('mrc').length < 2) throw new Error('اكتب موديل العربية');
+      if (f('mrp').length < 10) throw new Error('اشرح المشكلة (10 حروف على الأقل)');
+      if (f('mrt').length < 5) throw new Error('اكتب العنوان أو المكان بالتفصيل');
+      if (!zone) throw new Error('اختار منطقتك');
+      if (when === 'later' && !wd) throw new Error('اختار التاريخ والوقت');
+      if (!mech) throw new Error('اختار ميكانيكي من القايمة (اضغط اعرض الميكانيكيين المتاحين)');
+      if (!byId('mrx')?.checked) throw new Error('وافق على إن المنصة وسيطة وغير مسؤولة عن الإصلاح');
+      await rpc('create_mech_request', {p_mechanic: mech, p_service: byId('mrs').value, p_car: f('mrc'), p_problem: f('mrp'), p_loc_type: lt, p_location: f('mrt'), p_map: f('mrm') || null, p_area: area, p_zone: zone, p_when_type: when, p_when: when === 'later' ? new Date(wd).toISOString() : null});
+    }, 'تم إرسال الطلب. الرسوم اتحصّلت (محاكاة).'),
+    mechreport: () => run(async () => {
+      const visit = document.querySelector(`input[name="mv-${id}"]:checked`)?.value; if (!visit) throw new Error('جاوب: هل تمت الزيارة؟');
+      const a = {p_id: id, p_visit: visit, p_fixed: null, p_answers: null, p_comment: (byId('mvc-' + id)?.value || '').trim() || null};
+      if (visit === 'done') {
+        a.p_fixed = byId('mvf-' + id)?.value; if (!a.p_fixed) throw new Error('اختار نتيجة الزيارة');
+        const ans = {}; let neg = false;
+        for (const [k] of MQ) { const val = document.querySelector(`input[name="mq-${k}-${id}"]:checked`)?.value; if (!val) throw new Error('جاوب على كل الأسئلة'); ans[k] = val; if (NEG[k] === val) neg = true; }
+        if (neg && (a.p_comment || '').length < 10) throw new Error('اكتب تفاصيل (10 حروف على الأقل) عشان فيه إجابة سلبية');
+        a.p_answers = ans;
+      }
+      await rpc('mech_customer_report', a);
+    }, 'تم تسجيل إجابتك.'),
+    mchatload: () => loadMChat(id),
+    mchatsend: async () => { try {
+      const i = byId('mmi-' + id), t = (i?.value || '').trim(); if (!t) return;
+      await rpc('mech_send_message', {p_request: id, p_body: t}); i.value = ''; await loadMChat(id);
+    } catch (e) { toast(e.message || String(e), 1); } },
+    mrev: () => run(() => rpc('review_mechanic', {p_user: id, p_approve: b.dataset.v === '1', p_note: (v('mn') || '').trim() || null}), 'تم تسجيل القرار.'),
+    msusp: async () => {
+      if (!v('msr')) return toast('اختار سبب الإيقاف', 1);
+      if (!confirm('تأكيد إيقاف حساب الميكانيكي؟ السبب هيظهر له في التطبيق.')) return;
+      return run(() => rpc('suspend_mechanic', {p_user: id, p_reason: v('msr'), p_note: (v('msn') || '').trim() || null}), 'تم إيقاف الحساب.');
+    },
+    mreact: async () => { if (!confirm('تأكيد إعادة تفعيل الحساب؟')) return; return run(() => rpc('reactivate_mechanic', {p_user: id}), 'تم تفعيل الحساب.'); },
+    mdecide: async () => {
+      if (!confirm('تأكيد القرار؟ ده بيحدد توزيع الرسوم.')) return;
+      return run(() => rpc('admin_decide_mech', {p_id: id, p_outcome: b.dataset.v, p_note: (v('mdn') || '').trim() || null}), 'تم حسم الزيارة.');
+    },
+    qaask: () => run(async () => {
+      const q = (v('qaq') || '').trim(); if (q.length < 5) throw new Error('اكتب سؤالك (5 حروف على الأقل)');
+      await rpc('ask_question', {p_request: id, p_question: q});
+    }, 'تم إرسال سؤالك للبائع.'),
+    qaanswer: () => run(async () => {
+      const a = (v('qaa') || '').trim(); if (!a) throw new Error('اكتب إجابتك');
+      await rpc('answer_question', {p_id: Number(id), p_answer: a});
+    }, 'تم تسجيل إجابتك.'),
+    supsend: () => run(async () => {
+      const t = (byId('supbody')?.value || '').trim(); if (t.length < 2) throw new Error('اكتب رسالتك');
+      await rpc('send_support', {p_body: t, p_category: byId('supcat')?.value || null});
+      byId('supbody').value = ''; await loadSupport();
+    }, 'وصلت رسالتك للدعم.'),
+    suprep: () => run(async () => {
+      const t = (v('sup') || '').trim(); if (t.length < 2) throw new Error('اكتب الرد');
+      await rpc('admin_reply_support', {p_user: id, p_body: t});
+    }, 'تم إرسال الرد.'),
+    menu: () => { const d = byId('drawer'); d.querySelector('.dpn').innerHTML = menuHtml(); d.hidden = false; },
+    closemenu: () => { byId('drawer').hidden = true; },
+    menulogout: () => { if (!confirm('تأكيد تسجيل الخروج؟')) return; byId('drawer').hidden = true; return H.logout(); },
+    chpass: () => run(async () => {
+      const pw = byId('np')?.value || ''; if (pw.length < 6) throw new Error('كلمة السر لازم 6 أحرف على الأقل');
+      const {error} = await sb.auth.updateUser({password: pw}); if (error) throw error;
+      byId('np').value = '';
+    }, 'تم تغيير كلمة السر.'),
+    reqdel: async () => { if (!confirm('تأكيد طلب حذف حسابك؟ الإدارة هتراجع الطلب.')) return; return run(() => rpc('request_deletion'), 'تم إرسال طلب الحذف للإدارة.'); },
+    chatload: () => loadChat(id, b.dataset.ch),
+    chatsend: async () => { try {
+      const ch = b.dataset.ch, i = byId('mi-' + id + '-' + ch), t = (i?.value || '').trim(); if (!t) return;
+      await rpc('send_message', {p_request: id, p_channel: ch, p_body: t}); i.value = ''; await loadChat(id, ch);
+    } catch (e) { toast(e.message || String(e), 1); } },
+    report: () => run(async () => {
+      const f = (v('fd') || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^(info|minor|moderate|major|critical)\|(.+)$/); return m ? {severity: m[1], description: m[2].trim()} : {severity: 'minor', description: x}; });
+      await rpc('submit_report', {p_id: id, p_vehicle: v('vh'), p_center: v('cn'), p_limits: v('lm') || null, p_findings: f});
+    }, 'تم رفع التقرير.'),
+    resp: () => run(async () => {
+      let reason = null; if (b.dataset.v === 'disputed') { reason = prompt('سبب الاعتراض (10 حروف على الأقل)'); if (!reason) return; }
+      await rpc('respond_report', {p_id: id, p_resp: b.dataset.v, p_reason: reason});
+    }, 'تم تسجيل ردك.'),
+    review: () => run(() => rpc('admin_review', {
+      p_id: id, p_outcome: v('o'), p_note: v('n'), p_item: v('it') || null, p_finding: v('fi') || null,
+      p_evidence: (v('ev') || '').split(',').map(x => x.trim()).filter(Boolean), p_attest: byId('at-' + id).checked,
+      p_decision: v('dc') || null, p_pct: v('dc') === 'split' ? +v('pc') : null}), 'تم حساب التسوية.'),
+    settle: () => run(() => rpc('admin_settle', {p_id: id, p_action: b.dataset.v}), 'تم.'),
+    rmph: () => { PH.splice(+id, 1); drawPv(); },
+    newl: () => { const t0 = b.textContent; b.disabled = true; b.textContent = 'جاري النشر…'; return run(async () => {
+      const g = x => (byId(x)?.value || '').trim(), make = g('d-make'), year = g('d-year');
+      const t = g('nt') || [make, year].filter(Boolean).join(' ');
+      if (!t) throw new Error('اكتب عنوان الإعلان أو الماركة والموديل');
+      if (!g('d-gov')) throw new Error('اختار محافظة المعاينة');
+      if (!g('d-area')) throw new Error('اكتب المنطقة أو المدينة اللي هتتم فيها المعاينة');
+      const days = [...document.querySelectorAll('.av-day:checked')].map(x => +x.value), slots = [...document.querySelectorAll('.av-slot:checked')].map(x => x.value);
+      if (!days.length) throw new Error('اختار يوم واحد على الأقل للمعاينة');
+      if (!slots.length) throw new Error('اختار وقت واحد على الأقل للمعاينة');
+      const items = [];
+      for (const [k, label, ty] of Q) {
+        const a = g('a-' + k), d = g('x-' + k);
+        if (ty === 't') { if (a) items.push({category: k, statement: a}); continue; }
+        if (!a) { if (ty === 'y') throw new Error('جاوب على: ' + label + ' (لو مش متأكد اختار غير متأكد)'); continue; }
+        items.push({category: k, statement: a + (d ? ' — ' + d : ''), known: ty === 'y' && a === 'نعم'});
+      }
+      const price = g('d-price') ? Math.round(+g('d-price')) : null;
+      if (price !== null && !(price >= 0)) throw new Error('السعر غير صالح');
+      const lid = await rpc('create_listing', {p_title: t, p_items: items, p_price: price,
+        p_details: {make, year, color: g('d-color'), fuel: g('d-fuel'), gearbox: g('d-gear'), chassis: g('d-chassis'),
+          inspection_governorate: g('d-gov'), inspection_area: g('d-area'), inspection_days: days, inspection_slots: slots}});
+      let fail = 0;
+      await Promise.all(PH.map(async (ph, i) => {
+        const path = `${me.id}/${lid}/${i}.jpg`, up = await sb.storage.from('listing-photos').upload(path, ph.b, {contentType: 'image/jpeg'});
+        if (up.error) { fail++; return; }
+        if ((await sb.from('listing_photos').insert({listing_id: lid, path, position: i})).error) fail++;
+      }));
+      PH = []; tab = 'market';
+      toast(fail ? `الإعلان اتنشر، بس ${fail} صورة فشلت` : 'تم نشر الإعلان.', !!fail);
+    }).then(() => { if (b.isConnected) { b.disabled = false; b.textContent = t0; } }); }
+  };
+  H[a]?.();
+});
+boot();
+</script>
+</body>
+</html>
